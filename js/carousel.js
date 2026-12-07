@@ -1,146 +1,76 @@
-import { appendDevCacheBust, isLocalDevelopmentHost, fetchJsonFromFile } from "./data.js"
-
-export async function loadProjects() {
-    const projectsObject = await fetchJsonFromFile("./data/projects.json")
-    const projectTemplate = document.querySelector("#project-card-template")
-    const projectContainer = document.querySelector("#projects-container")
-
-    for (let project of projectsObject) {
-        const newProjectElement = projectTemplate.cloneNode(true);
-        newProjectElement.id = ""
-        const selector = newProjectElement.querySelectorAll("#project-card-image, #project-card-title, #project-card-description, #project-card-href, #project-card-button-text")
-        for (let selectedItem of selector) {
-            switch (selectedItem["id"]) {
-                case "project-card-image":
-                    configureProjectThumbnail(selectedItem, project)
-                    break;
-
-                case "project-card-title":
-                    selectedItem.textContent = project["title"]
-                    break;
-                    
-                case "project-card-description":
-                    selectedItem.textContent = project["description"]
-                    break;
-
-                case "project-card-href":
-                    selectedItem.href = project["cta_url"] || "#"
-                    // Generate SVG and inject as child width/height = 24
-                    break;
-
-                case "project-card-button-text":
-                    selectedItem.textContent = project["cta_text"]
-                    break;
-
-            }
-        }
-        projectContainer.appendChild(newProjectElement)
-        const linebreakDiv = document.createElement("div")
-        linebreakDiv.classList.add("secondary-vertical-linebreak")
-        linebreakDiv.hidden = true
-        projectContainer.appendChild(linebreakDiv)
-    }
-
-    configureProjectVisibility()
-
-
-}
-
-function configureProjectThumbnail(imageElement, project) {
-    const cacheBustToken = isLocalDevelopmentHost() ? String(Date.now()) : ""
-    const avifSource = appendDevCacheBust(String(project["thumbnail_avif"] || "").trim(), cacheBustToken)
-    const webpSource = appendDevCacheBust(String(project["thumbnail_webp"] || "").trim(), cacheBustToken)
-    const fallbackSource = appendDevCacheBust(String(project["thumbnail_url"] || "").trim(), cacheBustToken)
-
-    imageElement.alt = project["title"] || ""
-    imageElement.loading = "lazy"
-    imageElement.decoding = "async"
-
-    if (!avifSource && !webpSource) {
-        imageElement.src = fallbackSource
-        return
-    }
-
-    const imageParentElement = imageElement.parentElement
-    if (!imageParentElement) {
-        imageElement.src = fallbackSource || webpSource || avifSource
-        return
-    }
-
-    const pictureElement = document.createElement("picture")
-    pictureElement.classList.add("project-picture")
-
-    if (avifSource) {
-        const avifElement = document.createElement("source")
-        avifElement.srcset = avifSource
-        avifElement.type = "image/avif"
-        pictureElement.appendChild(avifElement)
-    }
-
-    if (webpSource) {
-        const webpElement = document.createElement("source")
-        webpElement.srcset = webpSource
-        webpElement.type = "image/webp"
-        pictureElement.appendChild(webpElement)
-    }
-
-    imageElement.src = fallbackSource || webpSource || avifSource
-    imageParentElement.replaceChild(pictureElement, imageElement)
-    pictureElement.appendChild(imageElement)
-}
-
-function configureProjectVisibility() {
-    const projectsAndLinebreaks = document.querySelectorAll("#projects-container li, #projects-container .secondary-vertical-linebreak")
-    let midPoint = Math.floor(projectsAndLinebreaks.length / 2);
-    if (projectsAndLinebreaks.length % 2 == 0) {
-        midPoint -= 1;
-    }
-    projectsAndLinebreaks[midPoint].hidden = false
-    projectsAndLinebreaks[midPoint].classList.add("big-box")
-    for (let i = 1; i < 3; i++) {
-        projectsAndLinebreaks[midPoint + i].hidden = false
-        projectsAndLinebreaks[midPoint - i].hidden = false        
-        if (i === 2) {
-            projectsAndLinebreaks[midPoint - i].classList.add("small-box")
-            projectsAndLinebreaks[midPoint + i].classList.add("small-box")
-        }
-    }
-}
-   
-
-export function loadCarousel() {
-    configureCarouselButtons()
-}
+// Project cards (data/projects.json) and the carousel that moves through them.
+// The carousel keeps five visible cards (small, small, big, small, small) with a divider between each.
 
 const CAROUSEL_ANIMATION_DURATION_MS = 420
 const CAROUSEL_ANIMATION_EASING = "cubic-bezier(0.22, 0.61, 0.36, 1)"
 let isCarouselAnimating = false
 
-function configureCarouselButtons() {
-    const carouselButtons = document.querySelectorAll(".button")
-    carouselButtons.forEach((carouselButton) => {
-        carouselButton.addEventListener('click', () => carouselButtonsEventListener(carouselButton))
+export function renderProjects(projects) {
+    const template = document.querySelector("#project-card-template")
+    const container = document.querySelector("#projects-container")
+
+    for (const project of projects) {
+        const card = template.cloneNode(true)
+        card.id = ""
+
+        card.querySelector("#project-card-title").textContent = project.title
+        card.querySelector("#project-card-description").textContent = project.description
+        card.querySelector("#project-card-href").href = project.cta_url || "#"
+        card.querySelector("#project-card-button-text").textContent = project.cta_text
+        configureProjectThumbnail(card.querySelector("#project-card-image"), project)
+
+        container.appendChild(card)
+        const divider = document.createElement("div")
+        divider.classList.add("secondary-vertical-linebreak")
+        divider.hidden = true
+        container.appendChild(divider)
+    }
+
+    configureProjectVisibility()
+}
+
+// <picture> with an AVIF source and a WebP fallback <img>
+function configureProjectThumbnail(image, project) {
+    image.alt = project.title || ""
+    image.loading = "lazy"
+    image.decoding = "async"
+    image.src = project.thumbnail_webp
+
+    const picture = document.createElement("picture")
+    picture.classList.add("project-picture")
+
+    const avif = document.createElement("source")
+    avif.srcset = project.thumbnail_avif
+    avif.type = "image/avif"
+    picture.appendChild(avif)
+
+    image.replaceWith(picture)
+    picture.appendChild(image)
+}
+
+function configureProjectVisibility() {
+    const items = getCarouselItems()
+    const midPoint = getCarouselMidpoint(items)
+    items[midPoint].hidden = false
+    items[midPoint].classList.add("big-box")
+    for (let i = 1; i < 3; i++) {
+        items[midPoint + i].hidden = false
+        items[midPoint - i].hidden = false
+        if (i === 2) {
+            items[midPoint - i].classList.add("small-box")
+            items[midPoint + i].classList.add("small-box")
+        }
+    }
+}
+
+export function configureCarouselButtons() {
+    document.querySelectorAll(".button").forEach((button) => {
+        button.addEventListener("click", () => {
+            if (!isCarouselAnimating) {
+                animateCarouselShift(button.id === "button-previous" ? "previous" : "next")
+            }
+        })
     })
-}
-
-function carouselButtonsEventListener(carouselButton) {
-    if (isCarouselAnimating) {
-        return
-    }
-
-    if (carouselButton.id == "button-previous") {
-        loadPreviousProject()
-    } else {
-        loadNextProject()
-    }
-}
-
-function loadNextProject() {
-    animateCarouselShift("next")
-}
-
-function loadPreviousProject() {
-    animateCarouselShift("previous")
 }
 
 function animateCarouselShift(direction) {

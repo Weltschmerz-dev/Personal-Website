@@ -1,102 +1,67 @@
-import { fetchJsonFromFile } from "./data.js"
+// Fills the timeline from data/experiences.json.
+// Descriptions use a tiny markdown: **bold**, lines starting with "•", "-" or "*" are bullets,
+// a blank line starts a new paragraph.
 
-export async function loadExperiences() {
-    const experiencesObject = await fetchJsonFromFile("./data/experiences.json")
-    const experienceTemplate = document.querySelector("#experience-card-template")
-    const experienceContainer = document.querySelector("#experiences-container")
+const BULLET = /^[•*-]\s+(.*)$/
 
-    for (let experience of experiencesObject) {
-        const newExperienceElement = experienceTemplate.cloneNode(true)
-        newExperienceElement.id = ""
-        newExperienceElement.hidden = false
-        newExperienceElement.className = "card"
+export function renderExperiences(experiences) {
+    const template = document.querySelector("#experience-card-template")
+    const container = document.querySelector("#experiences-container")
 
-        const titleElement = newExperienceElement.querySelector(".title")
-        const dateElement = newExperienceElement.querySelector(".date")
-        const descriptionElement = newExperienceElement.querySelector(".experience-description")
+    for (const experience of experiences) {
+        const card = template.cloneNode(true)
+        card.id = ""
+        card.hidden = false
+        card.className = "card"
 
-        titleElement.textContent = experience["title"] || ""
-        dateElement.textContent = experience["date"] || ""
-        renderExperienceDescription(descriptionElement, experience["description"] || "")
+        card.querySelector(".title").textContent = experience.title || ""
+        card.querySelector(".date").textContent = experience.date || ""
+        renderDescription(card.querySelector(".experience-description"), experience.description || "")
 
-        experienceContainer.appendChild(newExperienceElement)
+        container.appendChild(card)
     }
 }
 
-function renderExperienceDescription(containerElement, descriptionText) {
-    containerElement.replaceChildren()
-
-    const blocks = String(descriptionText)
-        .split(/\n\s*\n/g)
-        .map((block) => block.trim())
-        .filter((block) => block.length > 0)
+function renderDescription(container, text) {
+    const blocks = text.split(/\n\s*\n/).map((block) => block.trim()).filter(Boolean)
 
     for (const block of blocks) {
-        const lines = block
-            .split(/\r?\n/)
-            .map((line) => line.trim())
-            .filter((line) => line.length > 0)
+        const lines = block.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
 
-        if (lines.length === 0) {
-            continue
-        }
-
-        const bulletItems = []
-        let currentBulletItem = null
-        let canBeBulletBlock = true
-
-        for (const line of lines) {
-            const bulletMatch = line.match(/^(?:[•*-]\s+)(.*)$/)
-            if (bulletMatch) {
-                if (currentBulletItem !== null) {
-                    bulletItems.push(currentBulletItem)
+        if (BULLET.test(lines[0])) {
+            const list = document.createElement("ul")
+            const items = []
+            for (const line of lines) {
+                const match = line.match(BULLET)
+                if (match) {
+                    items.push(match[1].trim())
+                } else {
+                    items[items.length - 1] += ` ${line}` // wrapped line continues the previous bullet
                 }
-                currentBulletItem = bulletMatch[1].trim()
-            } else if (currentBulletItem !== null) {
-                // Treat wrapped lines as continuation of the current bullet item.
-                currentBulletItem = `${currentBulletItem} ${line}`
-            } else {
-                canBeBulletBlock = false
-                break
             }
-        }
-
-        if (canBeBulletBlock && currentBulletItem !== null) {
-            bulletItems.push(currentBulletItem)
-            const listElement = document.createElement("ul")
-            for (const bulletItem of bulletItems) {
-                const listItemElement = document.createElement("li")
-                appendInlineExperienceFormatting(listItemElement, bulletItem)
-                listElement.appendChild(listItemElement)
+            for (const item of items) {
+                const listItem = document.createElement("li")
+                appendWithBold(listItem, item)
+                list.appendChild(listItem)
             }
-            containerElement.appendChild(listElement)
-            continue
+            container.appendChild(list)
+        } else {
+            const paragraph = document.createElement("p")
+            appendWithBold(paragraph, lines.join(" "))
+            container.appendChild(paragraph)
         }
-
-        const paragraphElement = document.createElement("p")
-        appendInlineExperienceFormatting(paragraphElement, lines.join(" "))
-        containerElement.appendChild(paragraphElement)
     }
 }
 
-function appendInlineExperienceFormatting(targetElement, rawText) {
-    const text = String(rawText)
-    const boldPattern = /\*\*(.+?)\*\*/g
-    let match = null
-    let cursor = 0
-
-    while ((match = boldPattern.exec(text)) !== null) {
-        if (match.index > cursor) {
-            targetElement.append(document.createTextNode(text.slice(cursor, match.index)))
+// "a **b** c" -> text "a ", <strong>b</strong>, text " c"
+function appendWithBold(element, text) {
+    text.split(/\*\*(.+?)\*\*/).forEach((part, index) => {
+        if (index % 2 === 1) {
+            const strong = document.createElement("strong")
+            strong.textContent = part
+            element.append(strong)
+        } else if (part) {
+            element.append(part)
         }
-
-        const strongElement = document.createElement("strong")
-        strongElement.textContent = match[1]
-        targetElement.append(strongElement)
-        cursor = boldPattern.lastIndex
-    }
-
-    if (cursor < text.length) {
-        targetElement.append(document.createTextNode(text.slice(cursor)))
-    }
+    })
 }

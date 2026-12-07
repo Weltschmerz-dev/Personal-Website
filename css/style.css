@@ -1,0 +1,981 @@
+/* ==========================================================================
+   Base: variables, reset
+   ========================================================================== */
+
+:root {
+    --header-height: 90px;
+    --background: #272727;
+    --secondary: #1d4ed8;
+    /* TailwindCSS sky palette */
+    --sky-200: #bae6fd;
+    --sky-300: #7dd3fc;
+    --sky-500: #0ea5e9;
+    --sky-800: #075985;
+    --sky-900: #0c4a6e;
+}
+
+* {
+    color: white;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+li {
+    list-style: none;
+    font-size: 24px;
+}
+
+li a {
+    text-decoration: none;
+}
+
+body {
+    background-color: var(--background);
+    overflow-x: hidden;
+}
+
+html {
+    overflow-x: hidden;
+}
+
+.secondary-color {
+    color: var(--sky-300);
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+header {
+    position: fixed;
+    z-index: 100;
+    top: 0;
+    left: 0;
+    height: var(--header-height);
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.1);
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+.header-items {
+    height: 100%;
+    width: 50%;
+    transform: translate(50%, 0);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.header-item {
+    transition: 0.3s;
+}
+
+.header-item:hover {
+    color: var(--sky-300);
+    text-shadow: 0 0 20px var(--sky-300);
+}
+
+.selected-header-item {
+    color: var(--sky-300);
+}
+
+/* ==========================================================================
+   Sections: shared layout
+   ========================================================================== */
+
+#home-section {
+    min-height: calc(100svh - var(--header-height));
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding-top: 56px;
+}
+
+#about-section {
+    min-height: 100svh;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 36px;
+    padding-top: 100px;
+    padding-bottom: 64px;
+}
+
+#about-section > .content-box {
+    flex: 0 0 auto;
+}
+
+#experience-section {
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.section {
+    margin-bottom: 28px;
+    scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
+.content-box {
+    width: 80%;
+    margin: 0 auto;
+    background: rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding: 20px;
+    border-radius: 50px;
+    overflow-wrap: anywhere;
+}
+
+.content-box h1 {
+    font-size: 36px;
+    padding-bottom: 20px;
+}
+
+.content-box p {
+    font-size: 24px;
+}
+
+/* ==========================================================================
+   Home
+   ========================================================================== */
+
+.home-element {
+    width: 100%;
+    text-align: center;
+}
+
+.home-image {
+    width: clamp(150px, 16vw, 220px);
+    aspect-ratio: 1;
+    display: block;
+    padding: 6px;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    background:
+        linear-gradient(var(--background), var(--background)) padding-box,
+        linear-gradient(135deg, var(--sky-300), var(--sky-500), var(--sky-900)) border-box;
+    box-shadow:
+        0 0 0 8px rgba(29, 78, 216, 0.12),
+        0 20px 48px rgba(0, 0, 0, 0.28);
+    overflow: hidden;
+}
+
+.home-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.welcome-header-text {
+    font-size: 128px;
+    line-height: 1.05;
+}
+
+.welcome-subheader-text {
+    font-size: 36px;
+}
+
+.welcome-icons {
+    padding-top: 20px;
+    word-spacing: 30px;
+}
+
+/* Typewriter name (js/name-rotator.js) */
+.title-name {
+    color: var(--sky-500);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 1.1em;
+    max-width: 100%;
+    margin: 0 auto;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.title-name-text {
+    color: inherit;
+    white-space: nowrap;
+    line-height: inherit;
+}
+
+.title-name-caret {
+    color: var(--sky-300);
+    animation: caret-blink 1s steps(1, end) infinite;
+    pointer-events: none;
+}
+
+@keyframes caret-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Animated mouse icon at the bottom of the hero */
+.scroll-button {
+    position: absolute;
+    top: 90%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 20;
+}
+
+.scroll-button .mouse {
+    height: 42px;
+    width: 28px;
+    border-radius: 20px;
+    border: 4px solid var(--sky-500);
+}
+
+.scroll-button .wheel {
+    height: 10px;
+    width: 4px;
+    display: block;
+    margin: 5px auto;
+    background: var(--sky-500);
+    position: relative;
+    animation: mouse-wheel 1.2s ease infinite;
+}
+
+.scroll-button span {
+    display: block;
+    width: 10px;
+    height: 10px;
+    transform: rotate(45deg);
+    border-right: 2px solid var(--sky-800);
+    border-bottom: 2px solid var(--sky-800);
+    margin: 0 0 6px 10px;
+    animation: mouse-scroll 1s infinite alternate;
+}
+
+.scroll-button .unu {
+    margin-top: 12px;
+    animation-delay: 0.1s;
+}
+
+.scroll-button .doi {
+    animation-delay: 0.2s;
+}
+
+.scroll-button .trei {
+    animation-delay: 0.3s;
+}
+
+@keyframes mouse-wheel {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@keyframes mouse-scroll {
+    0% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.5;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* ==========================================================================
+   Projects and carousel (js/carousel.js)
+   ========================================================================== */
+
+.button {
+    cursor: pointer;
+}
+
+.button path {
+    transition: 0.3s;
+}
+
+.button:hover path {
+    stroke-width: 20px;
+}
+
+.flipped-chevron {
+    transform: rotate(180deg);
+}
+
+.project-carousel {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.projects-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    min-height: 384px;
+}
+
+.projects-container.carousel-animating {
+    pointer-events: none;
+}
+
+.project-box {
+    position: relative;
+    z-index: 2;
+    border-radius: 15px;
+    width: 250px;
+    padding-top: 10px;
+    font-size: 16px;
+    overflow: hidden;
+    will-change: transform;
+    transition:
+        background-color 420ms cubic-bezier(0.22, 0.61, 0.36, 1),
+        outline-color 420ms cubic-bezier(0.22, 0.61, 0.36, 1),
+        outline-width 420ms cubic-bezier(0.22, 0.61, 0.36, 1),
+        box-shadow 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.project-box img {
+    width: 230px;
+    min-height: 170px;
+    border-radius: 15px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.project-picture {
+    display: block;
+}
+
+.project-box h2 {
+    margin-top: 10px;
+}
+
+.project-box p {
+    padding-right: 10px;
+    padding-left: 10px;
+}
+
+.project-box a {
+    margin: 10px auto;
+    width: 80%;
+    height: 44px;
+    display: flex;
+    background-color: var(--background);
+    align-items: center;
+    border-radius: 15px;
+    border: none;
+    gap: 10px;
+    font-size: 24px;
+    justify-content: center;
+    text-decoration: none;
+}
+
+#project-card-description {
+    max-height: 160px;
+    overflow: hidden;
+    transition:
+        max-height 320ms cubic-bezier(0.22, 0.61, 0.36, 1),
+        opacity 280ms ease;
+}
+
+.small-box {
+    background-color: var(--sky-900);
+    outline: 0 solid transparent;
+    min-height: 314px;
+}
+
+.small-box #project-card-description {
+    max-height: 0;
+    opacity: 0;
+}
+
+.big-box {
+    outline: 5px var(--sky-900) solid;
+    min-height: 384px;
+}
+
+.big-box #project-card-description {
+    opacity: 1;
+}
+
+.secondary-horizontal-linebreak {
+    border: 3px var(--sky-900) solid;
+    width: 60%;
+    margin: 10px auto;
+}
+
+.secondary-vertical-linebreak {
+    position: relative;
+    z-index: 1;
+    border: 2px var(--secondary) solid;
+    width: 1px;
+    height: 100px;
+}
+
+/* Copies of cards that fly out while the carousel moves */
+.carousel-ghost {
+    position: fixed;
+    margin: 0;
+    pointer-events: none;
+}
+
+.carousel-ghost-card {
+    z-index: 200;
+}
+
+.carousel-ghost-divider {
+    z-index: 1;
+}
+
+/* ==========================================================================
+   Experience timeline
+   ========================================================================== */
+
+.timeline {
+    margin: 20px auto;
+    padding: 20px;
+}
+
+.outer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card {
+    --date-offset: 20%;
+    position: relative;
+    max-width: 70%;
+}
+
+.card:nth-child(odd) {
+    padding: 30px 0 30px 30px;
+}
+
+.card:nth-child(even) {
+    padding: 30px 30px 30px 0;
+}
+
+/* Connecting line around each card */
+.card::before {
+    content: "";
+    position: absolute;
+    width: 50%;
+    border: solid var(--sky-900);
+}
+
+.card:nth-child(odd)::before {
+    left: 0;
+    top: -5px;
+    bottom: -4.5px;
+    border-width: 5px 0 5px 5px;
+    border-radius: 50px 0 0 50px;
+    z-index: -1;
+}
+
+.card:nth-child(even)::before {
+    right: 0;
+    top: 0;
+    bottom: 0;
+    border-width: 5px 5px 5px 0;
+    border-radius: 0 50px 50px 0;
+    z-index: -1;
+}
+
+/* No line above the first card or below the last one */
+.card:first-child::before {
+    border-top: 0;
+    border-top-left-radius: 0;
+}
+
+.card:last-child:nth-child(odd)::before {
+    border-bottom: 0;
+    border-bottom-left-radius: 0;
+}
+
+.card:last-child:nth-child(even)::before {
+    border-bottom: 0;
+    border-bottom-right-radius: 0;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.title {
+    color: var(--sky-200);
+    position: relative;
+}
+
+.card:nth-child(even) > .info > .title {
+    text-align: center;
+}
+
+.date {
+    position: absolute;
+    top: 36px;
+}
+
+.card:nth-child(odd) > .info > .date {
+    left: calc(-1 * var(--date-offset));
+}
+
+.card:nth-child(even) > .info > .date {
+    right: calc(-1 * var(--date-offset));
+}
+
+/* Timeline dot */
+.title::before {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: white;
+    border-radius: 999px;
+    border: 3px solid var(--sky-500);
+}
+
+.card:nth-child(odd) > .info > .title::before {
+    left: -45px;
+}
+
+.card:nth-child(even) > .info > .title::before {
+    right: -45px;
+}
+
+.card:first-child > .info > .title::before {
+    animation: current-experience-pulsing 2.5s infinite;
+}
+
+@keyframes current-experience-pulsing {
+    0% {
+        background: #ffffff;
+    }
+    50% {
+        background: var(--sky-500);
+    }
+    100% {
+        background: #ffffff;
+    }
+}
+
+.experience-description {
+    text-align: left;
+}
+
+.experience-description p {
+    white-space: normal;
+    line-height: 1.4;
+    margin-bottom: 16px;
+}
+
+.experience-description ul {
+    padding-left: 28px;
+    margin-bottom: 16px;
+}
+
+.experience-description li {
+    list-style: disc;
+    font-size: 24px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+footer {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+}
+
+footer p {
+    font-size: 24px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   Responsive (widest breakpoint first, later rules override earlier ones)
+   ========================================================================== */
+
+@media (max-width: 1600px) {
+    .card {
+        --date-offset: 30%;
+    }
+}
+
+@media (max-width: 1200px) {
+    .header-items {
+        width: min(88%, 900px);
+        transform: none;
+        margin: 0 auto;
+    }
+
+    .welcome-header-text {
+        font-size: clamp(72px, 9vw, 110px);
+    }
+
+    .welcome-subheader-text {
+        font-size: clamp(24px, 3.2vw, 32px);
+    }
+
+    .content-box {
+        width: min(90%, 1100px);
+    }
+
+    .card {
+        max-width: 72%;
+    }
+}
+
+@media (max-width: 1150px) {
+    .card {
+        --date-offset: 40%;
+    }
+}
+
+@media (max-width: 900px) {
+    :root {
+        --header-height: 72px;
+    }
+
+    header {
+        background-color: rgba(18, 18, 18, 0.92);
+        border-bottom: 1px solid rgba(125, 211, 252, 0.22);
+    }
+
+    .header-items {
+        width: 100%;
+        padding: 0 18px;
+        justify-content: space-between;
+    }
+
+    .header-items li {
+        font-size: 20px;
+    }
+
+    #home-section {
+        padding: 0;
+    }
+
+    .home-element {
+        padding: 0 20px;
+    }
+
+    .welcome-header-text {
+        font-size: clamp(48px, 13vw, 78px);
+    }
+
+    .welcome-subheader-text {
+        font-size: clamp(18px, 4.8vw, 24px);
+        line-height: 1.4;
+    }
+
+    .welcome-icons {
+        padding-top: 18px;
+        word-spacing: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .welcome-icons svg {
+        width: 40px;
+        height: 40px;
+    }
+
+    .scroll-button {
+        top: auto;
+        bottom: max(14px, env(safe-area-inset-bottom));
+        opacity: 0.85;
+    }
+
+    #about-section {
+        gap: 24px;
+        padding-top: 32px;
+        padding-bottom: 40px;
+    }
+
+    #experience-section {
+        gap: 56px;
+        padding-top: 36px;
+        padding-bottom: 56px;
+    }
+
+    .content-box {
+        width: min(92%, 760px);
+        border-radius: 26px;
+        padding: 20px;
+    }
+
+    .content-box h1 {
+        font-size: 32px;
+    }
+
+    .content-box p {
+        font-size: 20px;
+        line-height: 1.5;
+    }
+
+    .project-carousel {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr) 56px;
+        gap: 10px;
+    }
+
+    .project-carousel > .button {
+        width: 56px;
+        height: 56px;
+        min-width: 0;
+        align-self: center;
+    }
+
+    .projects-container {
+        width: 100%;
+        min-width: 0;
+        gap: 12px;
+        min-height: 352px;
+    }
+
+    .projects-container > .small-box,
+    .projects-container > .secondary-vertical-linebreak {
+        display: none !important;
+    }
+
+    .project-box {
+        width: min(100%, 320px);
+    }
+
+    .project-box img {
+        width: calc(100% - 20px);
+        min-height: 0;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+    }
+
+    .project-box h2 {
+        font-size: 24px;
+    }
+
+    .project-box a {
+        height: 42px;
+        font-size: 19px;
+    }
+
+    .small-box {
+        min-height: 284px;
+    }
+
+    .big-box {
+        min-height: 352px;
+    }
+
+    #project-card-description {
+        max-height: 120px;
+    }
+
+    .secondary-vertical-linebreak {
+        height: 76px;
+    }
+
+    .card {
+        --date-offset: 50%;
+        max-width: 86%;
+    }
+
+    .timeline {
+        padding: 12px 4px;
+    }
+
+    .date {
+        font-size: 18px;
+    }
+
+    footer p {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 700px) {
+    :root {
+        --header-height: 64px;
+    }
+
+    .header-items {
+        padding: 0 10px;
+        justify-content: space-evenly;
+    }
+
+    .header-items li {
+        font-size: 17px;
+    }
+
+    .welcome-header-text {
+        font-size: clamp(36px, 12vw, 56px);
+    }
+
+    .welcome-subheader-text {
+        font-size: 17px;
+    }
+
+    .scroll-button {
+        bottom: max(10px, env(safe-area-inset-bottom));
+        transform: translateX(-50%) scale(0.82);
+        transform-origin: center bottom;
+        opacity: 0.72;
+    }
+
+    .content-box {
+        width: 94%;
+        border-radius: 20px;
+        padding: 16px;
+    }
+
+    #about-section {
+        gap: 18px;
+        padding-top: 24px;
+        padding-bottom: 28px;
+    }
+
+    .content-box h1 {
+        font-size: 27px;
+    }
+
+    .content-box p {
+        font-size: 17px;
+        text-align: center;
+    }
+
+    .project-carousel {
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        gap: 8px;
+    }
+
+    .project-carousel > .button {
+        width: 44px;
+        height: 44px;
+    }
+
+    .projects-container {
+        min-height: 318px;
+    }
+
+    .project-box {
+        width: min(100%, 280px);
+    }
+
+    .project-box h2 {
+        font-size: 20px;
+    }
+
+    .project-box a {
+        height: 38px;
+    }
+
+    .project-box a p {
+        font-size: 16px;
+    }
+
+    .big-box {
+        min-height: 318px;
+    }
+
+    #project-card-description {
+        max-height: 92px;
+    }
+
+    .timeline {
+        margin: 8px auto;
+        padding: 0;
+    }
+
+    .outer {
+        align-items: stretch;
+    }
+
+    .card {
+        max-width: 100%;
+        padding: 0 0 18px !important;
+    }
+
+    .card::before {
+        display: none;
+    }
+
+    .info {
+        padding: 14px;
+    }
+
+    .card:nth-child(even) > .info > .title {
+        text-align: left;
+    }
+
+    .card:nth-child(odd) > .info > .title::before,
+    .card:nth-child(even) > .info > .title::before {
+        left: -16px;
+        right: auto;
+    }
+
+    .date {
+        position: static;
+        display: block;
+        margin: 6px 0 12px;
+        color: var(--sky-300);
+        font-size: 15px;
+    }
+
+    .experience-description ul {
+        padding-left: 20px;
+    }
+
+    .experience-description li {
+        font-size: 17px;
+        margin-bottom: 8px;
+    }
+
+    footer {
+        height: auto;
+        padding: 12px 12px 20px;
+        text-align: center;
+    }
+
+    footer p {
+        font-size: 16px;
+        line-height: 1.45;
+    }
+}
+
+@media (max-width: 400px) {
+    .card:nth-child(odd)::before {
+        bottom: -5px;
+    }
+}
