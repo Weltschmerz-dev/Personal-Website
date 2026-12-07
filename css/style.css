@@ -136,7 +136,7 @@ header {
     overflow-wrap: anywhere;
 }
 
-.content-box h1 {
+.content-box h2 {
     font-size: 36px;
     padding-bottom: 20px;
 }
@@ -192,8 +192,26 @@ header {
     word-spacing: 30px;
 }
 
+.welcome-icons a {
+    display: inline-flex;
+}
+
+.welcome-icons svg {
+    fill: white;
+    fill-opacity: 0.37;
+}
+
+/* Icon shapes: <symbol>s at the top of index.html, drawn with <use> */
+.sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
 /* Typewriter name (js/name-rotator.js) */
 .title-name {
+    font-size: inherit;
+    font-weight: normal;
     color: var(--sky-500);
     display: flex;
     align-items: center;
@@ -302,19 +320,30 @@ header {
    Projects and carousel (js/carousel.js)
    ========================================================================== */
 
-.button {
+.carousel-button {
+    width: 265px;
+    height: 265px;
+    padding: 0;
+    border: 0;
+    background: none;
     cursor: pointer;
 }
 
-.button path {
-    transition: 0.3s;
+.carousel-button svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--secondary);
+    stroke-width: 4;
+    transition: stroke-width 0.3s;
 }
 
-.button:hover path {
-    stroke-width: 20px;
+.carousel-button:hover svg {
+    stroke-width: 20;
 }
 
-.flipped-chevron {
+.carousel-next {
     transform: rotate(180deg);
 }
 
@@ -365,7 +394,8 @@ header {
     display: block;
 }
 
-.project-box h2 {
+.project-box h3 {
+    font-size: 1.5em;
     margin-top: 10px;
 }
 
@@ -374,7 +404,7 @@ header {
     padding-left: 10px;
 }
 
-.project-box a {
+.project-box .project-link {
     margin: 10px auto;
     width: 80%;
     height: 44px;
@@ -389,7 +419,7 @@ header {
     text-decoration: none;
 }
 
-#project-card-description {
+.project-description {
     max-height: 160px;
     overflow: hidden;
     transition:
@@ -403,7 +433,7 @@ header {
     min-height: 314px;
 }
 
-.small-box #project-card-description {
+.small-box .project-description {
     max-height: 0;
     opacity: 0;
 }
@@ -413,7 +443,7 @@ header {
     min-height: 384px;
 }
 
-.big-box #project-card-description {
+.big-box .project-description {
     opacity: 1;
 }
 
@@ -537,6 +567,8 @@ header {
 .date {
     position: absolute;
     top: 36px;
+    font-size: 1.17em;
+    font-weight: bold;
 }
 
 .card:nth-child(odd) > .info > .date {
@@ -619,6 +651,10 @@ footer p {
     font-size: 24px;
     max-width: 100%;
     overflow-wrap: anywhere;
+}
+
+footer a {
+    text-decoration: none;
 }
 
 /* ==========================================================================
@@ -736,7 +772,7 @@ footer p {
         padding: 20px;
     }
 
-    .content-box h1 {
+    .content-box h2 {
         font-size: 32px;
     }
 
@@ -752,7 +788,7 @@ footer p {
         gap: 10px;
     }
 
-    .project-carousel > .button {
+    .project-carousel > .carousel-button {
         width: 56px;
         height: 56px;
         min-width: 0;
@@ -782,11 +818,11 @@ footer p {
         object-fit: cover;
     }
 
-    .project-box h2 {
+    .project-box h3 {
         font-size: 24px;
     }
 
-    .project-box a {
+    .project-box .project-link {
         height: 42px;
         font-size: 19px;
     }
@@ -799,7 +835,7 @@ footer p {
         min-height: 352px;
     }
 
-    #project-card-description {
+    .project-description {
         max-height: 120px;
     }
 
@@ -866,7 +902,7 @@ footer p {
         padding-bottom: 28px;
     }
 
-    .content-box h1 {
+    .content-box h2 {
         font-size: 27px;
     }
 
@@ -880,7 +916,7 @@ footer p {
         gap: 8px;
     }
 
-    .project-carousel > .button {
+    .project-carousel > .carousel-button {
         width: 44px;
         height: 44px;
     }
@@ -893,15 +929,15 @@ footer p {
         width: min(100%, 280px);
     }
 
-    .project-box h2 {
+    .project-box h3 {
         font-size: 20px;
     }
 
-    .project-box a {
+    .project-box .project-link {
         height: 38px;
     }
 
-    .project-box a p {
+    .project-box .project-link-text {
         font-size: 16px;
     }
 
@@ -909,7 +945,7 @@ footer p {
         min-height: 318px;
     }
 
-    #project-card-description {
+    .project-description {
         max-height: 92px;
     }
 
