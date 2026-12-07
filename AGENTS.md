@@ -21,37 +21,33 @@ The 3D site (`Weltschmerz-dev/personal_website`, `~/code/personal_website`) show
 ## Run locally
 
 ```bash
-python3 serve.py   # http://127.0.0.1:8000
+python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000
 ```
 
-`fetch()` of `data/*.json` needs a server; opening `index.html` via `file://` does not work. On localhost, `main.js` skips the cache for JSON and thumbnails.
+`fetch()` of `data/*.json` needs a server; opening `index.html` via `file://` does not work. Use a hard reload (Ctrl+Shift+R) to bypass the browser cache.
 
 ## Layout (current)
 
 | Path | What |
 |---|---|
 | `index.html` | Single page: header, `#home-section`, `#about-section` (about + project carousel), `#experience-section` (timeline), footer, card templates |
-| `style.css` | All styles (~1000 lines), CSS variables in `:root` |
-| `main.js` | Page init, header highlight, JSON loading, project carousel (FLIP animation), experience rendering (mini markdown: `**bold**`, `•`/`-`/`*` bullets, blank line = paragraph) |
-| `name-rotator.js` | Typewriter effect on `.title-name`, names come from `data-title-names="A|B|C"` |
-| `data/projects.json` | `title`, `thumbnail_avif`, `thumbnail_webp`, `thumbnail_url` (fallback), `description`, `cta_url`, `cta_icon`, `cta_text` |
+| `css/style.css` | All styles, in sections (base/variables, header, shared layout, home, projects + carousel, experience, footer, responsive). The responsive section is last on purpose: it overrides the rules above it |
+| `js/main.js` | Entry point (`<script type="module">`): loads the JSON, highlights the header link, starts the other modules |
+| `js/carousel.js` | Project cards + carousel (FLIP animation) |
+| `js/experience.js` | Experience cards (mini markdown: `**bold**`, `•`/`-`/`*` bullets, blank line = paragraph) |
+| `js/name-rotator.js` | Typewriter effect on `.title-name`, names come from `data-title-names="A|B|C"` |
+| `data/projects.json` | `title`, `thumbnail_avif`, `thumbnail_webp`, `description`, `cta_url`, `cta_text` (`cta_icon` is not used yet) |
 | `data/experiences.json` | `title`, `date`, `description` (mini markdown, see above) |
-| `icons/` | SVG icons (currently unused: the same SVGs are inlined in `index.html`) |
 | `public/assets/` | Images, always as an `.avif` + `.webp` pair |
-| `serve.py` | Local static server |
 
 ## Known mess (cleanup targets)
 
-The site works, but the code is not yet in the shape the 3D "edit the code" feature needs:
-
-- Social icons are inlined SVGs in `index.html` with inline `style`, while `icons/` holds the same files.
+- Social icons are inlined SVGs in `index.html` with inline `style`.
 - Templates use `id`s (`#project-card-title`, …) that get cloned, so the DOM ends up with duplicate ids; the project template is a loose `<li>` outside a list; the carousel `<ul>` directly contains `<svg>` and `<div>`.
-- `style.css` is one large file with mixed concerns, repeated media queries for the same breakpoints, and a minified `#mouse-scroll` block with vendor prefixes.
-- The carousel logic in `main.js` (index arithmetic around a midpoint, hidden divider elements, ghost clones) is the most complex part of the site and the hardest to read.
-- Hand-typed cache-busting query strings on `style.css` / `*.js` in `index.html`.
+- The carousel logic in `js/carousel.js` (index arithmetic around a midpoint, hidden divider elements, ghost clones) is the most complex part of the site and the hardest to read.
 - `data/projects.json` is mostly `WIP` / lorem ipsum placeholders.
 
-These are tracked as issues #1–#5.
+These are tracked as issues #2, #4 and #5.
 
 ## Branches
 

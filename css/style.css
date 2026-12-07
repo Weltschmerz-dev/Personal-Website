@@ -1,21 +1,19 @@
+/* ==========================================================================
+   Base: variables, reset
+   ========================================================================== */
+
 :root {
     --header-height: 90px;
     --background: #272727;
     --secondary: #1d4ed8;
-    /* TailwindCSS SKY COLLOR PALETTE */
-    --sky-50: #f0f9ff;
-    --sky-100: #e0f2fe;
+    /* TailwindCSS sky palette */
     --sky-200: #bae6fd;
     --sky-300: #7dd3fc;
-    --sky-400: #38bdf8;
     --sky-500: #0ea5e9;
-    --sky-600: #0284c7;
-    --sky-700: #0369a1;
     --sky-800: #075985;
     --sky-900: #0c4a6e;
-    --sky-950: #082f49;
-    --font: sans-serif;
 }
+
 * {
     color: white;
     margin: 0;
@@ -23,13 +21,16 @@
     box-sizing: border-box;
     scroll-behavior: smooth;
 }
+
 li {
     list-style: none;
     font-size: 24px;
 }
+
 li a {
     text-decoration: none;
 }
+
 body {
     background-color: var(--background);
     overflow-x: hidden;
@@ -38,35 +39,25 @@ body {
 html {
     overflow-x: hidden;
 }
+
+.secondary-color {
+    color: var(--sky-300);
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
 header {
     position: fixed;
     z-index: 100;
     top: 0;
-    left: 0px;
+    left: 0;
     height: var(--header-height);
     width: 100%;
     background-color: rgba(0, 0, 0, 0.1);
-    -webkit-transform: translateZ(0);
     transform: translateZ(0);
-    -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
-}
-
-footer {
-    width: 100%;
-    height: 50px;
-    display: flex;
-    justify-content: center;
-}
-
-footer p {
-    font-size: 24px;
-    max-width: 100%;
-    overflow-wrap: anywhere;
-}
-
-.selected-header-item {
-    color: var(--sky-300)
 }
 
 .header-items {
@@ -77,9 +68,27 @@ footer p {
     justify-content: space-around;
     align-items: center;
 }
+
+.header-item {
+    transition: 0.3s;
+}
+
+.header-item:hover {
+    color: var(--sky-300);
+    text-shadow: 0 0 20px var(--sky-300);
+}
+
+.selected-header-item {
+    color: var(--sky-300);
+}
+
+/* ==========================================================================
+   Sections: shared layout
+   ========================================================================== */
+
 #home-section {
     min-height: calc(100svh - var(--header-height));
-    position: relative; /* To ensure absolute positioning works relative to this section */
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -87,6 +96,7 @@ footer p {
     gap: 28px;
     padding-top: 56px;
 }
+
 #about-section {
     min-height: 100svh;
     height: auto;
@@ -102,6 +112,7 @@ footer p {
 #about-section > .content-box {
     flex: 0 0 auto;
 }
+
 #experience-section {
     display: flex;
     flex-direction: column;
@@ -110,9 +121,37 @@ footer p {
     padding-bottom: 100px;
 }
 
+.section {
+    margin-bottom: 28px;
+    scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
+.content-box {
+    width: 80%;
+    margin: 0 auto;
+    background: rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding: 20px;
+    border-radius: 50px;
+    overflow-wrap: anywhere;
+}
+
+.content-box h1 {
+    font-size: 36px;
+    padding-bottom: 20px;
+}
+
+.content-box p {
+    font-size: 24px;
+}
+
+/* ==========================================================================
+   Home
+   ========================================================================== */
+
 .home-element {
     width: 100%;
-    text-align: center; /* Keep the text centered */
+    text-align: center;
 }
 
 .home-image {
@@ -139,26 +178,21 @@ footer p {
     border-radius: 50%;
 }
 
-.button {
-    cursor: pointer;
+.welcome-header-text {
+    font-size: 128px;
+    line-height: 1.05;
 }
 
-.button path {
-    transition: 0.3s;
+.welcome-subheader-text {
+    font-size: 36px;
 }
 
-.button:hover path {
-    stroke-width: 20px;
+.welcome-icons {
+    padding-top: 20px;
+    word-spacing: 30px;
 }
 
-.scroll-button {
-    position: absolute;
-    top: 90%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-}
-
+/* Typewriter name (js/name-rotator.js) */
 .title-name {
     color: var(--sky-500);
     display: flex;
@@ -173,165 +207,115 @@ footer p {
 }
 
 .title-name-text {
-    position: static;
     color: inherit;
     white-space: nowrap;
     line-height: inherit;
 }
 
 .title-name-caret {
-    position: static;
     color: var(--sky-300);
     animation: caret-blink 1s steps(1, end) infinite;
     pointer-events: none;
 }
 
-.secondary-color {
-    color: var(--sky-300);
-}
-.welcome-header-text {
-    font-size: 128px;
-    line-height: 1.05;
+@keyframes caret-blink {
+    50% {
+        opacity: 0;
+    }
 }
 
-.welcome-header-text p {
-    line-height: 1.05;
-}
-.welcome-subheader-text {
-    font-size: 36px;
-}
-.welcome-icons {
-    padding-top: 20px;
-    word-spacing: 30px;
-}
-.content-box {
-    width: 80%;
-    /* max-width: 1000px; Set your desired max width */
-    margin: 0 auto; /* This will center the element */
-    background: rgba(0, 0, 0, 0.1);
+/* Animated mouse icon at the bottom of the hero */
+.scroll-button {
+    position: absolute;
+    top: 90%;
+    left: 50%;
+    transform: translateX(-50%);
     text-align: center;
-    padding: 20px;
-    border-radius: 50px;
-    overflow-wrap: anywhere;
+    z-index: 20;
 }
 
-.content-box h1 {
-    font-size: 36px;
-    padding-bottom: 20px;
+.scroll-button .mouse {
+    height: 42px;
+    width: 28px;
+    border-radius: 20px;
+    border: 4px solid var(--sky-500);
 }
 
-.content-box p {
-    font-size: 24px;
-}
-
-
-.section {
-    margin-bottom: 28px;         /* replaces <br> */
-    scroll-margin-top: calc(var(--header-height) + 12px);
-}
-
-
-.project-box img {
-    width: 230px;
-    min-height: 170px;
-    border-radius: 15px;
-    padding-left: 10px;
-    padding-right: 10px;
-}
-
-.project-picture {
+.scroll-button .wheel {
+    height: 10px;
+    width: 4px;
     display: block;
-}
-
-.project-box h2 {
-    margin-top: 10px;
-}
-
-.project-box a {
-    margin: 10px auto;
-    width: 80%;
-    height: 44px;
-    display: flex;
-    background-color: var(--background);
-    align-items: center;
-    border-radius: 15px;
-    border: none;
-    gap: 10px;
-    font-size: 24px;
-    justify-content: center;
-    text-decoration: none;
-}
-
-.project-box p {
-    padding-right: 10px;
-    padding-left: 10px;
-}
-
-.project-box {
+    margin: 5px auto;
+    background: var(--sky-500);
     position: relative;
-    z-index: 2;
-    border-radius: 15px;
-    width: 250px;
-    padding-top: 10px;
-    font-size: 16px;
-    overflow: hidden;
-    will-change: transform;
-    transition:
-        background-color 420ms cubic-bezier(0.22, 0.61, 0.36, 1),
-        outline-color 420ms cubic-bezier(0.22, 0.61, 0.36, 1),
-        outline-width 420ms cubic-bezier(0.22, 0.61, 0.36, 1),
-        box-shadow 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    animation: mouse-wheel 1.2s ease infinite;
 }
 
-
-.small-box {
-    background-color: var(--sky-900);
-    outline: 0px solid transparent;
-    min-height: 314px;
+.scroll-button span {
+    display: block;
+    width: 10px;
+    height: 10px;
+    transform: rotate(45deg);
+    border-right: 2px solid var(--sky-800);
+    border-bottom: 2px solid var(--sky-800);
+    margin: 0 0 6px 10px;
+    animation: mouse-scroll 1s infinite alternate;
 }
 
-.small-box #project-card-description {
-    max-height: 0;
-    opacity: 0;
+.scroll-button .unu {
+    margin-top: 12px;
+    animation-delay: 0.1s;
 }
 
-.big-box {
-    outline: 5px var(--sky-900) solid;
-    min-height: 384px;
+.scroll-button .doi {
+    animation-delay: 0.2s;
 }
 
-.secondary-horizontal-linebreak {
-    border: 3px var(--sky-900) solid;
-    width: 60%;
-    margin: 10px auto;
-    margin-bottom: 10px;
+.scroll-button .trei {
+    animation-delay: 0.3s;
 }
 
-.secondary-vertical-linebreak {
-    position: relative;
-    z-index: 1;
-    border: 2px var(--secondary) solid;
-    width: 1px;
-    height: 100px;
-    opacity: 1;
-    transform: scaleY(1);
-    transform-origin: center;
-    will-change: transform, opacity;
-    transition:
-        opacity 180ms ease,
-        transform 180ms ease;
+@keyframes mouse-wheel {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
 }
 
-#project-card-description {
-    max-height: 160px;
-    overflow: hidden;
-    transition:
-        max-height 320ms cubic-bezier(0.22, 0.61, 0.36, 1),
-        opacity 280ms ease;
+@keyframes mouse-scroll {
+    0% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.5;
+    }
+    100% {
+        opacity: 1;
+    }
 }
 
-.big-box #project-card-description {
-    opacity: 1;
+/* ==========================================================================
+   Projects and carousel (js/carousel.js)
+   ========================================================================== */
+
+.button {
+    cursor: pointer;
+}
+
+.button path {
+    transition: 0.3s;
+}
+
+.button:hover path {
+    stroke-width: 20px;
+}
+
+.flipped-chevron {
+    transform: rotate(180deg);
 }
 
 .project-carousel {
@@ -353,6 +337,101 @@ footer p {
     pointer-events: none;
 }
 
+.project-box {
+    position: relative;
+    z-index: 2;
+    border-radius: 15px;
+    width: 250px;
+    padding-top: 10px;
+    font-size: 16px;
+    overflow: hidden;
+    will-change: transform;
+    transition:
+        background-color 420ms cubic-bezier(0.22, 0.61, 0.36, 1),
+        outline-color 420ms cubic-bezier(0.22, 0.61, 0.36, 1),
+        outline-width 420ms cubic-bezier(0.22, 0.61, 0.36, 1),
+        box-shadow 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.project-box img {
+    width: 230px;
+    min-height: 170px;
+    border-radius: 15px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.project-picture {
+    display: block;
+}
+
+.project-box h2 {
+    margin-top: 10px;
+}
+
+.project-box p {
+    padding-right: 10px;
+    padding-left: 10px;
+}
+
+.project-box a {
+    margin: 10px auto;
+    width: 80%;
+    height: 44px;
+    display: flex;
+    background-color: var(--background);
+    align-items: center;
+    border-radius: 15px;
+    border: none;
+    gap: 10px;
+    font-size: 24px;
+    justify-content: center;
+    text-decoration: none;
+}
+
+#project-card-description {
+    max-height: 160px;
+    overflow: hidden;
+    transition:
+        max-height 320ms cubic-bezier(0.22, 0.61, 0.36, 1),
+        opacity 280ms ease;
+}
+
+.small-box {
+    background-color: var(--sky-900);
+    outline: 0 solid transparent;
+    min-height: 314px;
+}
+
+.small-box #project-card-description {
+    max-height: 0;
+    opacity: 0;
+}
+
+.big-box {
+    outline: 5px var(--sky-900) solid;
+    min-height: 384px;
+}
+
+.big-box #project-card-description {
+    opacity: 1;
+}
+
+.secondary-horizontal-linebreak {
+    border: 3px var(--sky-900) solid;
+    width: 60%;
+    margin: 10px auto;
+}
+
+.secondary-vertical-linebreak {
+    position: relative;
+    z-index: 1;
+    border: 2px var(--secondary) solid;
+    width: 1px;
+    height: 100px;
+}
+
+/* Copies of cards that fly out while the carousel moves */
 .carousel-ghost {
     position: fixed;
     margin: 0;
@@ -367,13 +446,10 @@ footer p {
     z-index: 1;
 }
 
-.flipped-chevron {
-    transform: rotate(180deg);
-}
+/* ==========================================================================
+   Experience timeline
+   ========================================================================== */
 
-
-
-/* Timeline Container */
 .timeline {
     margin: 20px auto;
     padding: 20px;
@@ -385,152 +461,109 @@ footer p {
     align-items: center;
 }
 
-/* Card container */
 .card {
-position: relative;
-max-width: 70%;
+    --date-offset: 20%;
+    position: relative;
+    max-width: 70%;
 }
 
-/* setting padding based on even or odd */
 .card:nth-child(odd) {
-padding: 30px 0 30px 30px;
+    padding: 30px 0 30px 30px;
 }
+
 .card:nth-child(even) {
-padding: 30px 30px 30px 0;
+    padding: 30px 30px 30px 0;
 }
-/* Global ::before */
+
+/* Connecting line around each card */
 .card::before {
-content: "";
-position: absolute;
-width: 50%;
-border: solid var(--sky-900);
+    content: "";
+    position: absolute;
+    width: 50%;
+    border: solid var(--sky-900);
 }
 
-/* Setting the border of top, bottom, left */
 .card:nth-child(odd)::before {
-left: 0px;
-top: -5px;
-bottom: -4.5px;
-border-width: 5px 0 5px 5px;
-border-radius: 50px 0 0 50px;
-z-index: -1;
-}
-
-/* Setting the top and bottom to "-5px" because earlier it was out of a pixel in mobile devices */
-@media only screen and (max-width: 400px) {
-.card:nth-child(odd)::before {
+    left: 0;
     top: -5px;
-    bottom: -5px;
-}
+    bottom: -4.5px;
+    border-width: 5px 0 5px 5px;
+    border-radius: 50px 0 0 50px;
+    z-index: -1;
 }
 
-/* Setting the border of top, bottom, right */
 .card:nth-child(even)::before {
-right: 0;
-top: 0;
-bottom: 0;
-border-width: 5px 5px 5px 0;
-border-radius: 0 50px 50px 0;
-z-index: -1;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    border-width: 5px 5px 5px 0;
+    border-radius: 0 50px 50px 0;
+    z-index: -1;
 }
 
-/* Removing the border if it is the first card */
+/* No line above the first card or below the last one */
 .card:first-child::before {
-border-top: 0;
-border-top-left-radius: 0;
+    border-top: 0;
+    border-top-left-radius: 0;
 }
 
-/* Removing the border if it is the last card  and it's odd */
 .card:last-child:nth-child(odd)::before {
-border-bottom: 0;
-border-bottom-left-radius: 0;
+    border-bottom: 0;
+    border-bottom-left-radius: 0;
 }
 
-/* Removing the border if it is the last card  and it's even */
 .card:last-child:nth-child(even)::before {
-border-bottom: 0;
-border-bottom-right-radius: 0;
+    border-bottom: 0;
+    border-bottom-right-radius: 0;
 }
 
-/* Information about the timeline */
 .info {
-display: flex;
-flex-direction: column;
-background: var(--background);
-color: var(--background);
-border-radius: 10px;
-padding: 10px;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+    border-radius: 10px;
+    padding: 10px;
 }
 
-.experience-description {
-text-align: left;
-}
-
-.experience-description p {
-white-space: normal;
-line-height: 1.4;
-margin-bottom: 16px;
-}
-
-.experience-description ul {
-padding-left: 28px;
-margin-bottom: 16px;
-}
-
-.experience-description li {
-list-style: disc;
-font-size: 24px;
-line-height: 1.4;
-margin-bottom: 10px;
-}
-
-/* Title of the card */
 .title {
-color: var(--sky-200);
-position: relative;
+    color: var(--sky-200);
+    position: relative;
 }
 
-/* Timeline dot  */
-.title::before {
-content: "";
-position: absolute;
-width: 10px;
-height: 10px;
-background: white;
-border-radius: 999px;
-border: 3px solid var(--sky-500);
+.card:nth-child(even) > .info > .title {
+    text-align: center;
 }
 
 .date {
+    position: absolute;
+    top: 36px;
+}
+
+.card:nth-child(odd) > .info > .date {
+    left: calc(-1 * var(--date-offset));
+}
+
+.card:nth-child(even) > .info > .date {
+    right: calc(-1 * var(--date-offset));
+}
+
+/* Timeline dot */
+.title::before {
     content: "";
     position: absolute;
-    top: 36px
+    width: 10px;
+    height: 10px;
+    background: white;
+    border-radius: 999px;
+    border: 3px solid var(--sky-500);
 }
 
-
-
-/* text right if the card is even  */
-.card:nth-child(even) > .info > .title {
-text-align: center;
-}
-
-/* setting dot to the left if the card is odd */
 .card:nth-child(odd) > .info > .title::before {
-left: -45px;
+    left: -45px;
 }
 
-/* setting dot to the left if the card is odd */
-.card:nth-child(odd) > .info > .date {
-left: -20%;
-}
-/* setting dot to the left if the card is odd */
-.card:nth-child(even) > .info > .date {
-right: -20%;
-}
-
-/* setting dot to the right if the card is odd */
 .card:nth-child(even) > .info > .title::before {
-right: -45px;
+    right: -45px;
 }
 
 .card:first-child > .info > .title::before {
@@ -549,83 +582,56 @@ right: -45px;
     }
 }
 
-@keyframes caret-blink {
-    0% {
-        opacity: 1;
-    }
-    50% {
-        opacity: 0;
-    }
-    100% {
-        opacity: 1;
+.experience-description {
+    text-align: left;
+}
+
+.experience-description p {
+    white-space: normal;
+    line-height: 1.4;
+    margin-bottom: 16px;
+}
+
+.experience-description ul {
+    padding-left: 28px;
+    margin-bottom: 16px;
+}
+
+.experience-description li {
+    list-style: disc;
+    font-size: 24px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+footer {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+}
+
+footer p {
+    font-size: 24px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   Responsive (widest breakpoint first, later rules override earlier ones)
+   ========================================================================== */
+
+@media (max-width: 1600px) {
+    .card {
+        --date-offset: 30%;
     }
 }
 
-@media only screen and (max-width: 1600px) {
-    .card:nth-child(odd) > .info > .date {
-        left: -30%;
-    }
-    .card:nth-child(even) > .info > .date {
-        right: -30%;
-    }
-}
-
-@media only screen and (max-width: 1150px) {
-    .card:nth-child(odd) > .info > .date {
-        left: -40%;
-    }
-    .card:nth-child(even) > .info > .date {
-        right: -40%;
-    }
-}
-
-@media only screen and (max-width: 900px) {
-    .card:nth-child(odd) > .info > .date {
-        left: -50%;
-    }
-    .card:nth-child(even) > .info > .date {
-        right: -50%;
-    }
-}
-
-
-#mouse-scroll {margin:auto;left:50%;-webkit-transform:translateX(-50%);z-index:20;}
-#mouse-scroll span {display:block;width:10px;height:10px;-ms-transform:rotate(45deg);-webkit-transform:rotate(45deg);transform:rotate(45deg);border-right:2px solid var(--sky-800);border-bottom:2px solid var(--sky-800);margin:0 0 6px 10px}
-#mouse-scroll .unu {margin-top:12px}
-#mouse-scroll .unu, #mouse-scroll .doi, #mouse-scroll .trei {-webkit-animation:mouse-scroll 1s infinite;-moz-animation:mouse-scroll 1s infinite}
-#mouse-scroll .unu {-webkit-animation-delay:.1s;-moz-animation-delay:.1s;-webkit-animation-direction:alternate}
-#mouse-scroll .doi {-webkit-animation-delay:.2s;-moz-animation-delay:.2s;-webkit-animation-direction:alternate}
-#mouse-scroll .trei {-webkit-animation-delay:.3s;-moz-animation-delay:.3s;-webkit-animation-direction:alternate}
-#mouse-scroll .mouse {height:42px;width:28px;border-radius:20px;-webkit-transform:none;-ms-transform:none;transform:none;border:4px solid var(--sky-500);top:170px}
-#mouse-scroll .wheel {height:10px;width:4px;display:block;margin:5px auto;background:var(--sky-500);position:relative}
-#mouse-scroll .wheel {-webkit-animation:mouse-wheel 1.2s ease infinite;-moz-animation:mouse-wheel 1.2s ease infinite}
-
-
-@-webkit-keyframes mouse-wheel {
-    0% {opacity:1;-webkit-transform:translateY(0);-ms-transform:translateY(0);transform:translateY(0)}
-    100% {opacity:0;-webkit-transform:translateY(12px);-ms-transform:translateY(12px);transform:translateY(12px)}
-}
-@-webkit-keyframes mouse-scroll {
-    0% {opacity:0}
-    50% {opacity:.5}
-    100% {opacity:1}
-}
-@keyframes mouse-scroll {
-    0% {opacity:0}
-    50% {opacity:.5}
-    100% {opacity:1}
-}
-
-.header-item {
-    transition: 0.3s;
-}
-
-.header-item:hover {
-    color: var(--sky-300);
-    text-shadow: 0px 0px 20px var(--sky-300);
-}
-
-@media only screen and (max-width: 1200px) {
+@media (max-width: 1200px) {
     .header-items {
         width: min(88%, 900px);
         transform: none;
@@ -649,14 +655,18 @@ right: -45px;
     }
 }
 
-@media only screen and (max-width: 900px) {
+@media (max-width: 1150px) {
+    .card {
+        --date-offset: 40%;
+    }
+}
+
+@media (max-width: 900px) {
     :root {
         --header-height: 72px;
     }
 
     header {
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
         background-color: rgba(18, 18, 18, 0.92);
         border-bottom: 1px solid rgba(125, 211, 252, 0.22);
     }
@@ -672,15 +682,10 @@ right: -45px;
     }
 
     #home-section {
-        display: flex;
-        align-items: center;
-        justify-content: center;
         padding: 0;
     }
 
     .home-element {
-        position: static;
-        transform: none;
         padding: 0 20px;
     }
 
@@ -708,20 +713,12 @@ right: -45px;
     }
 
     .scroll-button {
-        display: block;
-    }
-
-    #mouse-scroll.scroll-button {
-        position: absolute;
         top: auto;
         bottom: max(14px, env(safe-area-inset-bottom));
-        left: 50%;
-        transform: translateX(-50%);
         opacity: 0.85;
     }
 
     #about-section {
-        justify-content: flex-start;
         gap: 24px;
         padding-top: 32px;
         padding-bottom: 40px;
@@ -810,12 +807,13 @@ right: -45px;
         height: 76px;
     }
 
-    .timeline {
-        padding: 12px 4px;
+    .card {
+        --date-offset: 50%;
+        max-width: 86%;
     }
 
-    .card {
-        max-width: 86%;
+    .timeline {
+        padding: 12px 4px;
     }
 
     .date {
@@ -827,7 +825,7 @@ right: -45px;
     }
 }
 
-@media only screen and (max-width: 700px) {
+@media (max-width: 700px) {
     :root {
         --header-height: 64px;
     }
@@ -849,7 +847,7 @@ right: -45px;
         font-size: 17px;
     }
 
-    #mouse-scroll.scroll-button {
+    .scroll-button {
         bottom: max(10px, env(safe-area-inset-bottom));
         transform: translateX(-50%) scale(0.82);
         transform-origin: center bottom;
@@ -877,14 +875,6 @@ right: -45px;
         text-align: center;
     }
 
-    .welcome-header-text,
-    .welcome-subheader-text,
-    .about-me,
-    .my-projects,
-    #experience-section .content-box {
-        text-align: center;
-    }
-
     .project-carousel {
         grid-template-columns: 44px minmax(0, 1fr) 44px;
         gap: 8px;
@@ -893,8 +883,6 @@ right: -45px;
     .project-carousel > .button {
         width: 44px;
         height: 44px;
-        min-width: 0;
-        align-self: center;
     }
 
     .projects-container {
@@ -965,12 +953,6 @@ right: -45px;
         font-size: 15px;
     }
 
-    .card:nth-child(odd) > .info > .date,
-    .card:nth-child(even) > .info > .date {
-        left: auto;
-        right: auto;
-    }
-
     .experience-description ul {
         padding-left: 20px;
     }
@@ -989,5 +971,11 @@ right: -45px;
     footer p {
         font-size: 16px;
         line-height: 1.45;
+    }
+}
+
+@media (max-width: 400px) {
+    .card:nth-child(odd)::before {
+        bottom: -5px;
     }
 }
