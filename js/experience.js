@@ -6,13 +6,10 @@ const BULLET = /^[•*-]\s+(.*)$/
 
 export function renderExperiences(experiences) {
     const template = document.querySelector("#experience-card-template")
-    const container = document.querySelector("#experiences-container")
+    const container = document.querySelector(".experiences-container")
 
     for (const experience of experiences) {
-        const card = template.cloneNode(true)
-        card.id = ""
-        card.hidden = false
-        card.className = "card"
+        const card = template.content.firstElementChild.cloneNode(true)
 
         card.querySelector(".title").textContent = experience.title || ""
         card.querySelector(".date").textContent = experience.date || ""

@@ -7,45 +7,29 @@ let isCarouselAnimating = false
 
 export function renderProjects(projects) {
     const template = document.querySelector("#project-card-template")
-    const container = document.querySelector("#projects-container")
+    const container = document.querySelector(".projects-container")
 
     for (const project of projects) {
-        const card = template.cloneNode(true)
-        card.id = ""
+        const card = template.content.firstElementChild.cloneNode(true)
 
-        card.querySelector("#project-card-title").textContent = project.title
-        card.querySelector("#project-card-description").textContent = project.description
-        card.querySelector("#project-card-href").href = project.cta_url || "#"
-        card.querySelector("#project-card-button-text").textContent = project.cta_text
-        configureProjectThumbnail(card.querySelector("#project-card-image"), project)
+        card.querySelector(".project-title").textContent = project.title
+        card.querySelector(".project-description").textContent = project.description
+        card.querySelector(".project-link").href = project.cta_url || "#"
+        card.querySelector(".project-link-text").textContent = project.cta_text
+        card.querySelector(".project-picture source").srcset = project.thumbnail_avif
+        const image = card.querySelector(".project-image")
+        image.alt = project.title || ""
+        image.src = project.thumbnail_webp
 
         container.appendChild(card)
-        const divider = document.createElement("div")
+        const divider = document.createElement("li")
         divider.classList.add("secondary-vertical-linebreak")
+        divider.setAttribute("aria-hidden", "true")
         divider.hidden = true
         container.appendChild(divider)
     }
 
     configureProjectVisibility()
-}
-
-// <picture> with an AVIF source and a WebP fallback <img>
-function configureProjectThumbnail(image, project) {
-    image.alt = project.title || ""
-    image.loading = "lazy"
-    image.decoding = "async"
-    image.src = project.thumbnail_webp
-
-    const picture = document.createElement("picture")
-    picture.classList.add("project-picture")
-
-    const avif = document.createElement("source")
-    avif.srcset = project.thumbnail_avif
-    avif.type = "image/avif"
-    picture.appendChild(avif)
-
-    image.replaceWith(picture)
-    picture.appendChild(image)
 }
 
 function configureProjectVisibility() {
@@ -64,17 +48,18 @@ function configureProjectVisibility() {
 }
 
 export function configureCarouselButtons() {
-    document.querySelectorAll(".button").forEach((button) => {
-        button.addEventListener("click", () => {
-            if (!isCarouselAnimating) {
-                animateCarouselShift(button.id === "button-previous" ? "previous" : "next")
-            }
-        })
-    })
+    document.querySelector(".carousel-previous").addEventListener("click", () => requestCarouselShift("previous"))
+    document.querySelector(".carousel-next").addEventListener("click", () => requestCarouselShift("next"))
+}
+
+function requestCarouselShift(direction) {
+    if (!isCarouselAnimating) {
+        animateCarouselShift(direction)
+    }
 }
 
 function animateCarouselShift(direction) {
-    const projectContainer = document.querySelector("#projects-container")
+    const projectContainer = document.querySelector(".projects-container")
     if (!projectContainer) {
         return
     }
@@ -184,10 +169,14 @@ function animateCarouselShift(direction) {
 
         const isDivider = isCarouselDivider(item)
 
-        const ghost = item.cloneNode(true)
+        // A <div> copy, because a loose <li> outside a list would be invalid
+        const ghost = document.createElement("div")
+        ghost.className = item.className
+        ghost.append(...Array.from(item.childNodes, (node) => node.cloneNode(true)))
         ghost.classList.add("carousel-ghost")
         ghost.classList.add(isDivider ? "carousel-ghost-divider" : "carousel-ghost-card")
         ghost.hidden = false
+        ghost.inert = true
         ghost.style.left = `${rect.left}px`
         ghost.style.top = `${rect.top}px`
         ghost.style.width = `${rect.width}px`
@@ -234,7 +223,7 @@ function animateCarouselShift(direction) {
 }
 
 function getCarouselItems() {
-    return Array.from(document.querySelectorAll("#projects-container li, #projects-container .secondary-vertical-linebreak"))
+    return Array.from(document.querySelectorAll(".projects-container > li"))
 }
 
 function isCarouselDivider(item) {
