@@ -30,6 +30,9 @@ export function initializeCarousel(projects) {
 
     // Shows the current card and its neighbours (in that visual order, so keyboard order matches), hides the rest.
     function render() {
+        if (cards.length === 0) {
+            return
+        }
         const current = cards[currentIndex]
         const next = cards[(currentIndex + 1) % cards.length]
         const previous = cards[(currentIndex - 1 + cards.length) % cards.length]
