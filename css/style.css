@@ -321,6 +321,8 @@ header {
    ========================================================================== */
 
 .carousel-button {
+    position: relative; /* stays above the sliding card row */
+    z-index: 1;
     width: 265px;
     height: 265px;
     padding: 0;
@@ -427,15 +429,6 @@ header {
 .project-current {
     outline: 5px var(--sky-900) solid;
     min-height: 384px;
-}
-
-/* Visible cards keep their order: previous, current, next */
-.project-previous {
-    order: -1;
-}
-
-.project-next {
-    order: 1;
 }
 
 .secondary-horizontal-linebreak {

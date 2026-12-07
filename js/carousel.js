@@ -10,7 +10,7 @@ export function initializeCarousel(projects) {
     const previousButton = document.querySelector(".carousel-previous")
     const nextButton = document.querySelector(".carousel-next")
     const template = document.querySelector("#project-card-template")
-    let currentIndex = 0
+    let currentIndex = Math.floor(projects.length / 2) // start in the middle
 
     const cards = projects.map((project) => {
         const card = template.content.firstElementChild.cloneNode(true)
@@ -28,17 +28,26 @@ export function initializeCarousel(projects) {
         return card
     })
 
-    // Sets the class (or hidden) of every card, based on its distance from the current one.
+    // Shows the current card and its neighbours (in that visual order, so keyboard order matches), hides the rest.
     function render() {
-        cards.forEach((card, index) => {
-            const distance = (index - currentIndex + cards.length) % cards.length
-            const isPrevious = distance === cards.length - 1 && cards.length > 2
+        const current = cards[currentIndex]
+        const next = cards[(currentIndex + 1) % cards.length]
+        const previous = cards[(currentIndex - 1 + cards.length) % cards.length]
+        const visible = [current]
+        if (cards.length > 1) {
+            visible.push(next)
+        }
+        if (cards.length > 2) {
+            visible.unshift(previous)
+        }
 
-            card.hidden = !(distance === 0 || distance === 1 || isPrevious)
-            card.classList.toggle("project-current", distance === 0)
-            card.classList.toggle("project-previous", isPrevious)
-            card.classList.toggle("project-next", distance === 1)
-        })
+        for (const card of cards) {
+            card.hidden = !visible.includes(card)
+            card.classList.toggle("project-current", card === current)
+            card.classList.toggle("project-previous", card === previous && cards.length > 2)
+            card.classList.toggle("project-next", card === next && cards.length > 1)
+        }
+        list.append(...visible)
     }
 
     function showProject(step) {
