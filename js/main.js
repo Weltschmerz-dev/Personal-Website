@@ -13,7 +13,7 @@ async function fetchJson(path) {
 // Highlight the header link of the current section (Home by default)
 function initializeHeader() {
     const links = document.querySelectorAll(".header-items a")
-    const current = document.querySelector(`.header-items a[href="${window.location.hash}"]`) || links[0]
+    const current = [...links].find((link) => link.getAttribute("href") === window.location.hash) || links[0]
     current.classList.add("selected-header-item")
 
     links.forEach((link) => {
