@@ -1,19 +1,10 @@
 [
     {
-        "title": "WIP",
-        "thumbnail_avif": "public/assets/projects/this_website/project_website.avif",
-        "thumbnail_webp": "public/assets/projects/this_website/project_website.webp",
-        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididun",
-        "cta_url": "https://github.com/Weltschmerz-dev/Personal-Website",
-        "cta_icon": "github",
-        "cta_text": "GitHub"
-    },
-    {
-        "title": "WIP",
-        "thumbnail_avif": "public/assets/projects/this_website/project_website.avif",
-        "thumbnail_webp": "public/assets/projects/this_website/project_website.webp",
-        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididun",
-        "cta_url": "https://github.com/Weltschmerz-dev/Personal-Website",
+        "title": "Gardener",
+        "thumbnail_avif": "public/assets/projects/gardener/gardener_discord_command.avif",
+        "thumbnail_webp": "public/assets/projects/gardener/gardener_discord_command.webp",
+        "description": "Discord bot that produces info-graphics for your Hypixel Skyblock profile.",
+        "cta_url": "https://github.com/Gardeners-Bot",
         "cta_icon": "github",
         "cta_text": "GitHub"
     },
@@ -21,26 +12,17 @@
         "title": "This Website",
         "thumbnail_avif": "public/assets/projects/this_website/project_website.avif",
         "thumbnail_webp": "public/assets/projects/this_website/project_website.webp",
-        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididun",
+        "description": "Built using only HTML, CSS and JS",
         "cta_url": "https://github.com/Weltschmerz-dev/Personal-Website",
         "cta_icon": "github",
         "cta_text": "GitHub"
     },
     {
-        "title": "WIP",
-        "thumbnail_avif": "public/assets/projects/this_website/project_website.avif",
-        "thumbnail_webp": "public/assets/projects/this_website/project_website.webp",
-        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididun",
-        "cta_url": "https://github.com/Weltschmerz-dev/Personal-Website",
-        "cta_icon": "github",
-        "cta_text": "GitHub"
-    },
-    {
-        "title": "WIP",
-        "thumbnail_avif": "public/assets/projects/this_website/project_website.avif",
-        "thumbnail_webp": "public/assets/projects/this_website/project_website.webp",
-        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididun",
-        "cta_url": "https://github.com/Weltschmerz-dev/Personal-Website",
+        "title": "BOAW",
+        "thumbnail_avif": "public/assets/projects/better_odoo_api_wrapper/boaw.avif",
+        "thumbnail_webp": "public/assets/projects/better_odoo_api_wrapper/boaw.webp",
+        "description": "An Odoo XML-RPC interface library",
+        "cta_url": "https://github.com/europowergenerators/BetterOdooApiWrapper",
         "cta_icon": "github",
         "cta_text": "GitHub"
     }
