@@ -1,5 +1,5 @@
 import { renderExperiences } from "./experience.js"
-import { renderProjects, configureCarouselButtons } from "./carousel.js"
+import { initializeCarousel } from "./carousel.js"
 import { initializeTitleNameRotator } from "./name-rotator.js"
 
 async function fetchJson(path) {
@@ -30,10 +30,9 @@ function initializeHeader() {
 function initializePage() {
     initializeHeader()
     initializeTitleNameRotator()
-    configureCarouselButtons()
 
     fetchJson("data/experiences.json").then(renderExperiences)
-    fetchJson("data/projects.json").then(renderProjects)
+    fetchJson("data/projects.json").then(initializeCarousel)
 }
 
 initializePage()
