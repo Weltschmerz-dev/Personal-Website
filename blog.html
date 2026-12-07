@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-US">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <title>Blog | Weltschmerz.dev</title>
+        <link rel="stylesheet" href="css/style.css" />
+        <script type="module" src="js/blog.js"></script>
+    </head>
+
+    <body>
+        <header>
+            <ul class="header-items">
+                <li><a href="index.html#home-section" class="header-item">Home</a></li>
+                <li><a href="index.html#about-section" class="header-item">About</a></li>
+                <li><a href="index.html#experience-section" class="header-item">Experience</a></li>
+                <li><a href="blog.html" class="header-item selected-header-item">Blog</a></li>
+            </ul>
+        </header>
+
+        <main class="blog">
+            <!-- blog.js shows one of these: the list of posts, one post, "not found" or an error -->
+            <section id="blog-list" class="content-box blog-box" hidden>
+                <h1><span class="secondary-color">My</span> Blog</h1>
+                <p id="blog-empty" hidden>No posts yet.</p>
+                <ul id="blog-posts"></ul>
+            </section>
+
+            <article id="blog-post" class="content-box blog-box" hidden>
+                <a href="blog.html" class="blog-back">&larr; All posts</a>
+                <h1 id="blog-post-title"></h1>
+                <p id="blog-post-date" class="blog-date"></p>
+                <div id="blog-post-body" class="blog-body"></div>
+            </article>
+
+            <section id="blog-not-found" class="content-box blog-box" hidden>
+                <h1>Post not found</h1>
+                <p>There is no post with that name.</p>
+                <p><a href="blog.html" class="blog-back">&larr; All posts</a></p>
+            </section>
+
+            <section id="blog-error" class="content-box blog-box" hidden>
+                <h1>Could not load the blog</h1>
+                <p>Something went wrong while loading the posts. Try again later.</p>
+            </section>
+        </main>
+
+        <template id="blog-post-link-template">
+            <li class="blog-post-link">
+                <a href="">
+                    <h2 class="blog-post-link-title"></h2>
+                    <p class="blog-date"></p>
+                    <p class="blog-summary"></p>
+                </a>
+            </li>
+        </template>
+
+        <footer>
+            <p>Contact me at <a style="text-decoration: none;" href="mailto:business@weltschmerz.dev"><span class="secondary-color">business</span>@weltschmerz.dev</a></p>
+        </footer>
+    </body>
+</html>
