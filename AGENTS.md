@@ -7,7 +7,7 @@ The 3D site (`Weltschmerz-dev/personal_website`, `~/code/personal_website`) show
 
 - Work is tracked as GitHub issues. **Only pick up an issue labelled `approved`** (Kyan sets it).
 - One issue = one branch = one PR, based on the default branch (no stacked PRs). Link the issue (`Closes #n`).
-- Kyan reviews and merges. Agents never merge, never push to the default branch, never force-push.
+- Merging: the orchestrating agent may merge a PR once the last Codex round is clean (or deliberately closed) and verification is green, then checks the Pages build and the live site (Kyan, 7/12). Never push directly to `master`, never force-push.
 - New ideas or problems found along the way: propose a new issue instead of widening the PR.
 
 ## Hard rules
