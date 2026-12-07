@@ -25,6 +25,8 @@ function renderPostList(posts) {
     // Newest first. ISO dates ("2026-05-05") sort correctly as text.
     const newestFirst = [...posts].sort((a, b) => b.date.localeCompare(a.date))
 
+    document.querySelector("#blog-empty").hidden = posts.length > 0
+
     for (const post of newestFirst) {
         const item = template.content.cloneNode(true)
         item.querySelector("a").href = `blog.html?post=${encodeURIComponent(post.slug)}`
