@@ -10,7 +10,7 @@ const ROTATOR_CONFIG = Object.freeze({
     fallbackLineHeightMultiplier: 1.2
 })
 
-function initializeTitleNameRotator() {
+export function initializeTitleNameRotator() {
     if (window[TITLE_ROTATOR_FLAG]) {
         return
     }
@@ -179,10 +179,4 @@ function measureTitleMetrics(titleNameElement, textProbe, names) {
         width: Math.ceil(widestNameWidth + (measuredCaretWidth * ROTATOR_CONFIG.caretWidthMultiplier) + ROTATOR_CONFIG.widthPadding),
         height: Math.ceil(lineHeight)
     }
-}
-
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initializeTitleNameRotator)
-} else {
-    initializeTitleNameRotator()
 }

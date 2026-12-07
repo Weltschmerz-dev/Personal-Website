@@ -24,16 +24,17 @@ The 3D site (`Weltschmerz-dev/personal_website`, `~/code/personal_website`) show
 python3 serve.py   # http://127.0.0.1:8000
 ```
 
-`fetch()` of `data/*.json` needs a server; opening `index.html` via `file://` does not work. On localhost, `main.js` skips the cache for JSON and thumbnails.
+`fetch()` of `data/*.json` needs a server; opening `index.html` via `file://` does not work. On localhost, `js/data.js` skips the cache for JSON and thumbnails.
 
 ## Layout (current)
 
 | Path | What |
 |---|---|
 | `index.html` | Single page: header, `#home-section`, `#about-section` (about + project carousel), `#experience-section` (timeline), footer, card templates |
-| `style.css` | All styles (~1000 lines), CSS variables in `:root` |
-| `main.js` | Page init, header highlight, JSON loading, project carousel (FLIP animation), experience rendering (mini markdown: `**bold**`, `•`/`-`/`*` bullets, blank line = paragraph) |
-| `name-rotator.js` | Typewriter effect on `.title-name`, names come from `data-title-names="A|B|C"` |
+| `css/*.css` | Styles split by section (`base`, `header`, `layout`, `home`, `about`, `experience`, `footer`, `layout-responsive`), loaded in that order from `index.html` (order matters for the cascade); CSS variables in `base.css` |
+| `js/main.js` | Page init (ES module entry point), imports the other modules |
+| `js/header.js`, `js/projects.js`, `js/experience.js`, `js/data.js` | Header highlight; project cards + carousel (FLIP animation); experience rendering (mini markdown: `**bold**`, `•`/`-`/`*` bullets, blank line = paragraph); JSON loading + local-dev cache helpers |
+| `js/name-rotator.js` | Typewriter effect on `.title-name`, names come from `data-title-names="A|B|C"` |
 | `data/projects.json` | `title`, `thumbnail_avif`, `thumbnail_webp`, `thumbnail_url` (fallback), `description`, `cta_url`, `cta_icon`, `cta_text` |
 | `data/experiences.json` | `title`, `date`, `description` (mini markdown, see above) |
 | `icons/` | SVG icons (currently unused: the same SVGs are inlined in `index.html`) |

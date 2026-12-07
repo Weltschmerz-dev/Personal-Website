@@ -1,0 +1,24 @@
+.content-box {
+    width: 80%;
+    /* max-width: 1000px; Set your desired max width */
+    margin: 0 auto; /* This will center the element */
+    background: rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding: 20px;
+    border-radius: 50px;
+    overflow-wrap: anywhere;
+}
+
+.content-box h1 {
+    font-size: 36px;
+    padding-bottom: 20px;
+}
+
+.content-box p {
+    font-size: 24px;
+}
+
+.section {
+    margin-bottom: 28px;         /* replaces <br> */
+    scroll-margin-top: calc(var(--header-height) + 12px);
+}
