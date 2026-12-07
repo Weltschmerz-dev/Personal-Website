@@ -53,6 +53,15 @@ async function renderPost(posts, slug) {
 }
 
 async function initializeBlog() {
+    try {
+        await showBlog()
+    } catch (error) {
+        console.error(error)
+        show("blog-error")
+    }
+}
+
+async function showBlog() {
     const posts = await fetchJson("data/posts.json")
     const slug = new URLSearchParams(window.location.search).get("post")
 

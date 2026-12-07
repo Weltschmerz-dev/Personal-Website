@@ -20,7 +20,7 @@
         </header>
 
         <main class="blog">
-            <!-- blog.js shows one of these: the list of posts, one post, or "not found" -->
+            <!-- blog.js shows one of these: the list of posts, one post, "not found" or an error -->
             <section id="blog-list" class="content-box blog-box" hidden>
                 <h1><span class="secondary-color">My</span> Blog</h1>
                 <ul id="blog-posts"></ul>
@@ -37,6 +37,11 @@
                 <h1>Post not found</h1>
                 <p>There is no post with that name.</p>
                 <p><a href="blog.html" class="blog-back">&larr; All posts</a></p>
+            </section>
+
+            <section id="blog-error" class="content-box blog-box" hidden>
+                <h1>Could not load the blog</h1>
+                <p>Something went wrong while loading the posts. Try again later.</p>
             </section>
         </main>
 
