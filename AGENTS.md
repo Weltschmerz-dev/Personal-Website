@@ -33,7 +33,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000
 | `index.html` | Single page: header, `#home-section`, `#about-section` (about + project carousel), `#experience-section` (timeline), footer, card templates |
 | `css/style.css` | All styles, in sections (base/variables, header, shared layout, home, projects + carousel, experience, footer, responsive). The responsive section is last on purpose: it overrides the rules above it |
 | `js/main.js` | Entry point (`<script type="module">`): loads the JSON, highlights the header link, starts the other modules |
-| `js/carousel.js` | Project cards + carousel (FLIP animation) |
+| `js/carousel.js` | Project cards + carousel (one `currentIndex`, one `render()`) |
 | `js/experience.js` | Experience cards (mini markdown: `**bold**`, `•`/`-`/`*` bullets, blank line = paragraph) |
 | `js/name-rotator.js` | Typewriter effect on `.title-name`, names come from `data-title-names="A|B|C"` |
 | `data/projects.json` | `title`, `thumbnail_avif`, `thumbnail_webp`, `description`, `cta_url`, `cta_text` (`cta_icon` is not used yet) |
@@ -44,7 +44,6 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000
 
 - Social icons are inlined SVGs in `index.html` with inline `style`.
 - Templates use `id`s (`#project-card-title`, …) that get cloned, so the DOM ends up with duplicate ids; the project template is a loose `<li>` outside a list; the carousel `<ul>` directly contains `<svg>` and `<div>`.
-- The carousel logic in `js/carousel.js` (index arithmetic around a midpoint, hidden divider elements, ghost clones) is the most complex part of the site and the hardest to read.
 - `data/projects.json` is mostly `WIP` / lorem ipsum placeholders.
 
 These are tracked as issues #2, #4 and #5.
