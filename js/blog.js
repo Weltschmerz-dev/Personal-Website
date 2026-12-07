@@ -40,9 +40,12 @@ async function renderPost(posts, slug) {
     // Only slugs from data/posts.json are fetched, so ?post= can't request other files.
     const post = posts.find((entry) => entry.slug === slug)
     const response = post && (await fetch(`content/blog/${encodeURIComponent(slug)}.md`))
-    if (!response || !response.ok) {
+    if (!response || response.status === 404) {
         show("blog-not-found")
         return
+    }
+    if (!response.ok) {
+        throw new Error(`Could not load post ${slug}: HTTP ${response.status}`)
     }
 
     document.title = `${post.title} | Weltschmerz.dev`

@@ -55,6 +55,7 @@ export function renderMarkdown(markdown) {
         } else if (BULLET.test(line) || NUMBERED.test(line)) {
             const pattern = BULLET.test(line) ? BULLET : NUMBERED
             const items = []
+            const start = Number(line.match(/^\d+/)) || 1 // an ordered list may start at any number
             // Each marker line starts an item; other non-blank lines continue the previous one.
             while (i < lines.length && lines[i].trim() !== "" && !startsOtherBlock(lines[i], pattern)) {
                 const match = lines[i].match(pattern)
@@ -65,7 +66,7 @@ export function renderMarkdown(markdown) {
                 }
                 i++
             }
-            fragment.append(makeList(pattern === BULLET ? "ul" : "ol", items))
+            fragment.append(makeList(pattern === BULLET ? "ul" : "ol", items, start))
         } else {
             const text = []
             while (i < lines.length && lines[i].trim() !== "" && !startsOtherBlock(lines[i], null)) {
@@ -96,8 +97,9 @@ function makeCodeBlock(code) {
     return pre
 }
 
-function makeList(tag, items) {
+function makeList(tag, items, start) {
     const list = document.createElement(tag)
+    if (tag === "ol") list.start = start
     for (const item of items) {
         const listItem = document.createElement("li")
         appendInline(listItem, item)
