@@ -55,7 +55,7 @@ export function renderMarkdown(markdown) {
         } else if (BULLET.test(line) || NUMBERED.test(line)) {
             const pattern = BULLET.test(line) ? BULLET : NUMBERED
             const items = []
-            const start = Number(line.match(/^\d+/)) || 1 // an ordered list may start at any number
+            const start = Number(line.match(/^\d+/)) // an ordered list may start at any number (only used for <ol>)
             // Each marker line starts an item; other non-blank lines continue the previous one.
             while (i < lines.length && lines[i].trim() !== "" && !startsOtherBlock(lines[i], pattern)) {
                 const match = lines[i].match(pattern)
