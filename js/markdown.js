@@ -7,6 +7,7 @@
 // Safety: the output is built with DOM nodes and textContent, never innerHTML, so
 // HTML in the input is shown as text instead of being run. Link and image URLs
 // may only be http(s), relative or "#..." (no javascript:, data:, ...).
+// Images must be on this site (relative URLs), links may point anywhere.
 //
 // Usage: container.append(renderMarkdown(text))
 
@@ -137,7 +138,7 @@ function makeInline(match) {
         return element
     }
     if (imageUrl !== undefined) {
-        if (!isSafeUrl(imageUrl)) return document.createTextNode(imageAlt)
+        if (!isSafeUrl(imageUrl) || isExternalUrl(imageUrl)) return document.createTextNode(imageAlt)
         const image = document.createElement("img")
         image.src = imageUrl
         image.alt = imageAlt
@@ -153,6 +154,11 @@ function makeInline(match) {
     const element = document.createElement(bold !== undefined ? "strong" : "em")
     appendInline(element, bold !== undefined ? bold : italic)
     return element
+}
+
+// Images must live on this site (public/assets/blog/), so readers' browsers never contact other hosts.
+function isExternalUrl(url) {
+    return /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(url.replace(/[\u0000-\u0020]/g, ""))
 }
 
 // Allows http(s), relative and "#..." URLs. Anything else with a scheme
