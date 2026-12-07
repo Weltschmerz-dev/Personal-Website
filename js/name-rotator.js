@@ -19,9 +19,11 @@ export function initializeTitleNameRotator() {
 
     const text = document.createElement("span")
     text.className = "title-name-text"
+    text.setAttribute("aria-hidden", "true") // the heading keeps its aria-label
     const caret = document.createElement("span")
     caret.className = "title-name-caret"
     caret.textContent = "|"
+    caret.setAttribute("aria-hidden", "true")
     title.replaceChildren(text, caret)
 
     // Keep the box as wide as the longest name, so the layout does not jump while typing

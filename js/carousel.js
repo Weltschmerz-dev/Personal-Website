@@ -169,7 +169,10 @@ function animateCarouselShift(direction) {
 
         const isDivider = isCarouselDivider(item)
 
-        const ghost = item.cloneNode(true)
+        // A <div> copy, because a loose <li> outside a list would be invalid
+        const ghost = document.createElement("div")
+        ghost.className = item.className
+        ghost.append(...Array.from(item.childNodes, (node) => node.cloneNode(true)))
         ghost.classList.add("carousel-ghost")
         ghost.classList.add(isDivider ? "carousel-ghost-divider" : "carousel-ghost-card")
         ghost.hidden = false
