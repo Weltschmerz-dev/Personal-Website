@@ -9,7 +9,10 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 export function initializeTitleNameRotator() {
     const title = document.querySelector(".title-name")
-    const names = (title?.dataset.titleNames || "").split("|").map((name) => name.trim()).filter(Boolean)
+    if (!title) {
+        return
+    }
+    const names = (title.dataset.titleNames || "").split("|").map((name) => name.trim()).filter(Boolean)
     if (names.length < 2) {
         return
     }
