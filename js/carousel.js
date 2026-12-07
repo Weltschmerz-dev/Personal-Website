@@ -176,6 +176,7 @@ function animateCarouselShift(direction) {
         ghost.classList.add("carousel-ghost")
         ghost.classList.add(isDivider ? "carousel-ghost-divider" : "carousel-ghost-card")
         ghost.hidden = false
+        ghost.inert = true
         ghost.style.left = `${rect.left}px`
         ghost.style.top = `${rect.top}px`
         ghost.style.width = `${rect.width}px`
