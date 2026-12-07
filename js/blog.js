@@ -1,0 +1,66 @@
+// Blog page. blog.html shows the list of posts, blog.html?post=<slug> shows one post.
+// The list comes from data/posts.json, the text of a post from content/blog/<slug>.md.
+
+import { renderMarkdown } from "./markdown.js"
+
+async function fetchJson(path) {
+    const response = await fetch(path)
+    if (!response.ok) {
+        throw new Error(`Could not load ${path}: HTTP ${response.status}`)
+    }
+    return response.json()
+}
+
+// Shows one of the blocks in blog.html and hides the others.
+function show(id) {
+    for (const block of document.querySelectorAll("main > *")) {
+        block.hidden = block.id !== id
+    }
+}
+
+function renderPostList(posts) {
+    const template = document.querySelector("#blog-post-link-template")
+    const list = document.querySelector("#blog-posts")
+
+    // Newest first. ISO dates ("2026-05-05") sort correctly as text.
+    const newestFirst = [...posts].sort((a, b) => b.date.localeCompare(a.date))
+
+    for (const post of newestFirst) {
+        const item = template.content.cloneNode(true)
+        item.querySelector("a").href = `blog.html?post=${encodeURIComponent(post.slug)}`
+        item.querySelector(".blog-post-link-title").textContent = post.title
+        item.querySelector(".blog-date").textContent = post.date
+        item.querySelector(".blog-summary").textContent = post.summary
+        list.append(item)
+    }
+    show("blog-list")
+}
+
+async function renderPost(posts, slug) {
+    // Only slugs from data/posts.json are fetched, so ?post= can't request other files.
+    const post = posts.find((entry) => entry.slug === slug)
+    const response = post && (await fetch(`content/blog/${encodeURIComponent(slug)}.md`))
+    if (!response || !response.ok) {
+        show("blog-not-found")
+        return
+    }
+
+    document.title = `${post.title} | Weltschmerz.dev`
+    document.querySelector("#blog-post-title").textContent = post.title
+    document.querySelector("#blog-post-date").textContent = post.date
+    document.querySelector("#blog-post-body").append(renderMarkdown(await response.text()))
+    show("blog-post")
+}
+
+async function initializeBlog() {
+    const posts = await fetchJson("data/posts.json")
+    const slug = new URLSearchParams(window.location.search).get("post")
+
+    if (slug === null) {
+        renderPostList(posts)
+    } else {
+        await renderPost(posts, slug)
+    }
+}
+
+initializeBlog()
