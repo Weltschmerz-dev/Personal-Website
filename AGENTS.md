@@ -38,6 +38,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000
 | `js/name-rotator.js` | Typewriter effect on `.title-name`, names come from `data-title-names="A|B|C"` |
 | `data/projects.json` | `title`, `thumbnail_avif`, `thumbnail_webp`, `description`, `cta_url`, `cta_text` (`cta_icon` is not used yet) |
 | `data/experiences.json` | `title`, `date`, `description` (mini markdown, see above) |
+| `.webignore` | Files hidden from the code editor on the 3D site (gitignore-style subset, no `!`). Add a line here to keep a file out of what visitors see; it does not affect the live site |
 | `public/assets/` | Images, always as an `.avif` + `.webp` pair |
 
 ## Known mess (cleanup targets)

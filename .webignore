@@ -1,0 +1,6 @@
+# Files hidden from the code editor on the 3D site. Same syntax as .gitignore, subset: see below.
+# Subset: # comments, name, /anchored, dir/, * and ** globs; no ! negation (see 3D repo app/code/githubSource.ts).
+AGENTS.md
+CLAUDE.md
+README.md
+CNAME
