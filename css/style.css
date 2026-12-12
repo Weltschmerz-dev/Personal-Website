@@ -374,7 +374,9 @@ header {
 
 .project-box img {
     width: 230px;
-    min-height: 170px;
+    aspect-ratio: 4 / 3; /* same image size on every card, so cards are equally tall */
+    object-fit: cover;
+    object-position: top; /* keep the top of tall screenshots (Gardener) */
     border-radius: 15px;
     padding-left: 10px;
     padding-right: 10px;
@@ -410,7 +412,7 @@ header {
 }
 
 .project-description {
-    max-height: 160px;
+    height: 4lh; /* room for 4 lines on every card; longer text is cut off */
     overflow: hidden;
 }
 
@@ -798,9 +800,7 @@ footer a {
 
     .project-box img {
         width: calc(100% - 20px);
-        min-height: 0;
         aspect-ratio: 16 / 10;
-        object-fit: cover;
     }
 
     .project-box h3 {
@@ -814,10 +814,6 @@ footer a {
 
     .project-current {
         min-height: 352px;
-    }
-
-    .project-description {
-        max-height: 120px;
     }
 
     .card {
@@ -920,10 +916,6 @@ footer a {
 
     .project-current {
         min-height: 318px;
-    }
-
-    .project-description {
-        max-height: 92px;
     }
 
     .timeline {
