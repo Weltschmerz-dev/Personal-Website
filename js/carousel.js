@@ -2,8 +2,8 @@
 // One card is "current" (big). Its neighbours are small, with a divider in between. All others are hidden.
 // With 1 or 2 projects there are simply fewer neighbours.
 
-const SLIDE_DISTANCE_PX = 56
-const SLIDE_DURATION_MS = 420
+const SLIDE_DISTANCE_PX = 40
+const SLIDE_DURATION_MS = 280
 
 export function initializeCarousel(projects) {
     const list = document.querySelector(".projects-container")
@@ -56,8 +56,12 @@ export function initializeCarousel(projects) {
     function showProject(step) {
         currentIndex = (currentIndex + step + cards.length) % cards.length
         render()
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return
+        }
+        // Only a short slide, no fading: fading through "empty" looks like a flash.
         list.animate(
-            [{ transform: `translateX(${step * SLIDE_DISTANCE_PX}px)`, opacity: 0 }, { transform: "none", opacity: 1 }],
+            [{ transform: `translateX(${step * SLIDE_DISTANCE_PX}px)` }, { transform: "none" }],
             { duration: SLIDE_DURATION_MS, easing: "ease-out" }
         )
     }
