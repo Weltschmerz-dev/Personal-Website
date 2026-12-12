@@ -175,7 +175,6 @@ header {
     height: 100%;
     display: block;
     object-fit: cover;
-    object-position: top; /* keep the top of tall screenshots (Gardener) */
     border-radius: 50%;
 }
 
