@@ -34,6 +34,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000
 | `js/main.js` | Entry point (`<script type="module">`): loads the JSON, highlights the header link, starts the other modules |
 | `js/carousel.js` | Project cards + carousel (one `currentIndex`, one `render()`) |
 | `js/experience.js` | Experience cards (mini markdown: `**bold**`, `•`/`-`/`*` bullets, blank line = paragraph) |
+| `js/view-toggle.js` | "2D \| 3D" switch in the header (see "2D/3D switch" below) |
 | `js/name-rotator.js` | Typewriter effect on `.title-name`, names come from `data-title-names="A|B|C"` |
 | `data/projects.json` | `title`, `thumbnail_avif`, `thumbnail_webp`, `description`, `cta_url`, `cta_text` (`cta_icon` is not used yet) |
 | `data/experiences.json` | `title`, `date`, `description` (mini markdown, see above) |
@@ -47,6 +48,16 @@ python3 -m http.server 8000 --bind 127.0.0.1   # http://127.0.0.1:8000
 - `data/projects.json` is mostly `WIP` / lorem ipsum placeholders.
 
 These are tracked as issues #2, #4 and #5.
+
+## 2D/3D switch
+
+The header's "2D | 3D" switch (`js/view-toggle.js`, `.view-toggle` in `css/style.css`) is always shown.
+
+- A scroll position is handed over as `<section id>:<fraction>` (the `main > section[id]` at the top of the view and how far into it; the first section counts from the page top), because the 3D site shows this page on a 1920 px wide monitor and visitors may be on a phone: a pixel offset would land elsewhere.
+- 3D goes to `https://3d.weltschmerz.dev/?from=2d&scroll=<position>` (only from the home page; the blog links to the 3D site without parameters). The 3D site then starts with this page on its monitor at that position and flies out of it.
+- `?scroll=<position>`: the 3D site sends visitors back with it. The page restores it once the JSON content is rendered (instant, no smooth scroll) and removes the parameter with `history.replaceState`.
+- In an iframe (the monitor and the switch overlay on the 3D site) the page hides its own switch (`html.is-framed`, `visibility: hidden` so the layout stays the same) and posts `{type: "weltschmerz:scroll", position}` to the parent: once after its content is in (and `?scroll=` restored; the 3D site treats it as "ready"), then throttled on scroll, only when the position changed. The 3D site only accepts it from `https://weltschmerz.dev` and validates the position. Keep this contract (type, field, format, origin) in step with the 3D repo (`app/twoD/`).
+- The 3D site's own switch copies `.view-toggle`'s look and position (same breakpoints, 900 and 700 px): change both together.
 
 ## Blog
 

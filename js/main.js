@@ -1,6 +1,7 @@
 import { renderExperiences } from "./experience.js"
 import { initializeCarousel } from "./carousel.js"
 import { initializeTitleNameRotator } from "./name-rotator.js"
+import { initializeViewToggle } from "./view-toggle.js"
 
 async function fetchJson(path) {
     const response = await fetch(path)
@@ -31,8 +32,11 @@ function initializePage() {
     initializeHeader()
     initializeTitleNameRotator()
 
-    fetchJson("data/experiences.json").then(renderExperiences)
-    fetchJson("data/projects.json").then(initializeCarousel)
+    const contentReady = Promise.allSettled([
+        fetchJson("data/experiences.json").then(renderExperiences),
+        fetchJson("data/projects.json").then(initializeCarousel),
+    ])
+    initializeViewToggle(contentReady)
 }
 
 initializePage()

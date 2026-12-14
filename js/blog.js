@@ -2,6 +2,7 @@
 // The list comes from data/posts.json, the text of a post from content/blog/<slug>.md.
 
 import { renderMarkdown } from "./markdown.js"
+import { initializeViewToggle } from "./view-toggle.js"
 
 // blog.html?post=<slug>&embed: the post alone, without header, footer and "All posts".
 // The 3D site (3d.weltschmerz.dev) shows it like this next to a photo frame.
@@ -83,4 +84,5 @@ async function showBlog() {
     }
 }
 
+initializeViewToggle(Promise.resolve(), { handOverScroll: false })
 initializeBlog()
