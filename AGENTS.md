@@ -3,12 +3,11 @@
 Kyan's personal site, live at **https://weltschmerz.dev**.
 The 3D site (`Weltschmerz-dev/personal_website`, `~/code/personal_website`) shows this site on a monitor in a 3D room and is meant to let visitors **read and edit this site's code from inside the 3D site**. That goal drives every rule below.
 
-## Workflow: issues → PRs → Kyan approves
+## Workflow: straight to the default branch
 
-- Work is tracked as GitHub issues. **Only pick up an issue labelled `approved`** (Kyan sets it).
-- One issue = one branch = one PR, based on the default branch (no stacked PRs). Link the issue (`Closes #n`).
-- Merging: the orchestrating agent may merge a PR once the last Codex round is clean (or deliberately closed) and verification is green, then checks the Pages build and the live site (Kyan, 7/12). Never push directly to `master`, never force-push.
-- New ideas or problems found along the way: propose a new issue instead of widening the PR.
+- No issues or PRs needed (Kyan, 14/12). Agents commit and push directly to `master` once the Codex review is clean (or deliberately closed) and verification (screenshots) is green. Every push is a release: check the Pages build and the live site afterwards, and report every push.
+- Work in a worktree when more agents run at once, rebase on `origin/master` before pushing; never two writers on the same files.
+- Never force-push.
 
 ## Hard rules
 
