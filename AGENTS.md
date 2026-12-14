@@ -52,7 +52,7 @@ These are tracked as issues #2, #4 and #5.
 
 Posts are Markdown files rendered in the browser (`js/markdown.js`), no build step. To add a post:
 
-1. Create `content/blog/<slug>.md`. No front matter and no repeated title; start with the text, use `##` for sections. Images go under `public/assets/blog/`.
+1. Create `content/blog/<slug>.md`. No front matter and no repeated title; start with the text, use `##` for sections. Images go under `public/assets/blog/` as a single `.webp` (the renderer takes one `src`, so no `.avif` pair here); strip EXIF (`magick … -strip`) so no location data is published.
 2. Add one entry to `data/posts.json`: `slug`, `title`, `date` (YYYY-MM-DD), `summary`.
 
 `blog.html` lists the posts, `blog.html?post=<slug>` shows one. The renderer shows raw HTML as text and only allows http(s), relative and `#` URLs. Keep `.nojekyll` in the repo root so GitHub Pages serves the `.md` files unchanged.
