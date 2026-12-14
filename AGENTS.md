@@ -60,7 +60,7 @@ Posts are Markdown files rendered in the browser (`js/markdown.js`), no build st
 ## Branches
 
 - `master`: live.
-- `feature/extra-projects`: 4 commits not on `master` (extra projects, `js/` folder, a `package.json` and `scripts/build-blog.js`). The npm/build part conflicts with the no-build rule above; ask Kyan before reusing it.
+- Only `master`. The old `feature/extra-projects` (npm build, conflicts with the no-build rule) is kept as tag `archive/feature-extra-projects`.
 
 ## Conventions
 
