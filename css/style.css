@@ -1056,6 +1056,23 @@ footer a {
     margin-top: 8px;
 }
 
+/* Embedded in the 3D site (blog.html?post=<slug>&embed, see js/blog.js) */
+.embed header,
+.embed footer,
+.embed .blog-back {
+    display: none;
+}
+
+.embed .blog {
+    padding-top: 24px;
+    padding-bottom: 24px;
+    min-height: 0;
+}
+
+.embed .blog-box {
+    width: 92%;
+}
+
 /* The text of one post */
 .blog-body {
     margin-top: 24px;

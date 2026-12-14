@@ -3,6 +3,12 @@
 
 import { renderMarkdown } from "./markdown.js"
 
+// blog.html?post=<slug>&embed: the post alone, without header, footer and "All posts".
+// The 3D site (3d.weltschmerz.dev) shows it like this next to a photo frame.
+if (new URLSearchParams(window.location.search).has("embed")) {
+    document.documentElement.classList.add("embed")
+}
+
 async function fetchJson(path) {
     const response = await fetch(path)
     if (!response.ok) {
