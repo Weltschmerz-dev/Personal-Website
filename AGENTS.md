@@ -59,7 +59,6 @@ Posts are Markdown files rendered in the browser (`js/markdown.js`), no build st
 
 ## Branches
 
-- `master`: live.
 - Only `master`. The old `feature/extra-projects` (npm build, conflicts with the no-build rule) is kept as tag `archive/feature-extra-projects`.
 
 ## Conventions
