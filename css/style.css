@@ -717,6 +717,37 @@ footer a {
     }
 }
 
+/* Short desktop windows (laptops, display scaling): size the hero by height, so it fits
+   between the header and the scroll button */
+@media (min-width: 901px) and (max-height: 1000px) {
+    #home-section {
+        min-height: 100svh;
+        gap: 2svh;
+        padding: var(--header-height) 0 110px;
+    }
+
+    .home-image {
+        width: min(16vw, 22svh);
+    }
+
+    .welcome-header-text {
+        font-size: min(9vw, 12.5svh);
+    }
+
+    .welcome-subheader-text {
+        font-size: clamp(20px, 3.6svh, 36px);
+    }
+
+    .welcome-icons {
+        padding-top: 1.5svh;
+    }
+
+    .scroll-button {
+        top: auto;
+        bottom: 8px;
+    }
+}
+
 @media (max-width: 1150px) {
     .card {
         --date-offset: 40%;
